@@ -1661,6 +1661,15 @@
             const status=document.getElementById('hubNoteStatus'); if(status) status.textContent='ล้างโน้ตแล้ว';
         }
         function initHomeWidgets() {
+            const home = document.getElementById('homeLaunchpad');
+            if (home) home.addEventListener('click', event => {
+                const storeButton = event.target.closest('[data-home-store]');
+                const categoryButton = event.target.closest('[data-home-category]');
+                const scrollButton = event.target.closest('[data-home-scroll]');
+                if (storeButton) openHomeStore(storeButton.dataset.homeStore || '');
+                else if (categoryButton) selectHomeCategory(categoryButton.dataset.homeCategory || '');
+                else if (scrollButton) document.getElementById('storeGrid')?.scrollIntoView({behavior:'smooth',block:'start'});
+            });
             const note=document.getElementById('hubNote');
             if(note) {
                 try { note.value=localStorage.getItem(HUB_NOTE_KEY)||''; } catch(e) {}
