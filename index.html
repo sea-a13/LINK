@@ -344,13 +344,15 @@
             </section>
         </section>
 
-        <!-- LINK Insights -->
+        <details id="insightsDisclosure" class="max-w-5xl mx-auto mb-6 rounded-2xl border border-white/10 bg-zinc-900/40 p-4">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-semibold text-zinc-200"><span><i class="fa-solid fa-chart-simple text-red-400 mr-2"></i>สถิติและกิจกรรมทั้งหมด</span><i class="fa-solid fa-chevron-down text-xs text-zinc-500"></i></summary>
         <section id="linkInsights" class="max-w-5xl mx-auto mb-7 space-y-4">
           <div class="flex items-center justify-between gap-2"><div><p class="text-xs tracking-[.2em] text-red-400 font-semibold">LINK OVERVIEW</p><h2 class="text-lg font-bold">Dashboard สถิติ</h2></div><button onclick="renderInsights()" class="px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs">อัปเดต</button></div>
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"><article class="rounded-2xl border border-white/10 bg-zinc-900/80 p-4"><p class="text-xs text-zinc-500">ลิงก์ทั้งหมด</p><p id="statTotal" class="mt-2 text-2xl font-bold">0</p></article><article class="rounded-2xl border border-white/10 bg-zinc-900/80 p-4"><p class="text-xs text-zinc-500">รายการโปรด</p><p id="statFavorites" class="mt-2 text-2xl font-bold text-rose-300">0</p></article><article class="rounded-2xl border border-white/10 bg-zinc-900/80 p-4"><p class="text-xs text-zinc-500">ใช้งานได้</p><p id="statOnline" class="mt-2 text-2xl font-bold text-emerald-300">0</p></article><article class="rounded-2xl border border-white/10 bg-zinc-900/80 p-4"><p class="text-xs text-zinc-500">อาจเข้าไม่ได้</p><p id="statBroken" class="mt-2 text-2xl font-bold text-red-300">0</p></article></div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3"><article class="rounded-2xl border border-white/10 bg-zinc-900/70 p-4"><div class="flex justify-between mb-3"><h3 class="text-sm font-semibold"><i class="fa-solid fa-clock-rotate-left text-red-400 mr-2"></i>ประวัติการใช้งานล่าสุด</h3><span id="historyCount" class="text-[11px] text-zinc-500">0 รายการ</span></div><div id="recentActivity" class="space-y-2 text-xs text-zinc-400">ยังไม่มีประวัติ</div></article><article class="rounded-2xl border border-white/10 bg-zinc-900/70 p-4"><div class="flex justify-between mb-3"><h3 class="text-sm font-semibold"><i class="fa-solid fa-bell text-red-400 mr-2"></i>การแจ้งเตือน</h3><button onclick="clearLinkNotifications()" class="text-[11px] text-zinc-500">ล้าง</button></div><div id="linkNotifications" class="space-y-2 text-xs text-zinc-400">ยังไม่มีการแจ้งเตือน</div></article></div>
           <article class="rounded-2xl border border-white/10 bg-zinc-900/70 p-4"><div class="flex flex-wrap justify-between gap-2 items-center"><h3 class="text-sm font-semibold"><i class="fa-solid fa-layer-group text-red-400 mr-2"></i>จัดกลุ่มอัจฉริยะ</h3><select id="smartGroupMode" onchange="setSmartGroupMode(this.value)" class="px-3 py-2 rounded-lg bg-zinc-950 border border-white/10 text-xs"><option value="none">ไม่จัดกลุ่ม</option><option value="category">ตามหมวดหมู่</option><option value="tag">ตามแท็ก</option></select></div><p class="mt-2 text-[11px] text-zinc-500">จัดกลุ่มรายการที่แสดงโดยไม่เปลี่ยนข้อมูลต้นฉบับ</p></article>
         </section>
+        </details>
         <!-- Quick Search shortcut -->
         <section class="max-w-5xl mx-auto mb-3 flex flex-wrap justify-end gap-2">
             <button type="button" onclick="openDuplicateDetector()" class="px-3 py-2 rounded-xl text-xs text-red-200 bg-red-950/30 border border-red-500/25 hover:bg-red-900/40 transition"><i class="fa-solid fa-copy mr-1.5"></i>ตรวจหาลิงก์ซ้ำ <span id="duplicateCount" class="ml-1 px-1.5 py-0.5 rounded-full bg-red-500/15">0</span></button>
@@ -838,7 +840,8 @@
             renderCategoryDropdown();
             renderIconPicker();
             renderStores();
-            bindDynamicActions();\n        initHomeWidgets();
+            bindDynamicActions();
+        initHomeWidgets();
             bindSmartInteractions();
             loadAccentTheme();
             loadDisplayPreferences();
@@ -846,6 +849,7 @@
             updateBackupHistoryInfo();
             loadLinkInsights();
             renderInsights();
+            renderHomeHub();
             renderDuplicateDetectorCount();
             loadUndoHistory();
             updateUndoRedoButtons();
@@ -1457,6 +1461,7 @@
 
         // --- แสดงผลการ์ดลิงก์ทั้งหมด ---
         function renderStores() {
+            renderHomeHub();
             updateBulkToolbar();
             renderInsights();
             renderDuplicateDetectorCount();
@@ -1616,7 +1621,6 @@
         function syncHomeSearch(value) {
             const target = document.getElementById('searchInput');
             if (target) { target.value = value; renderStores(); }
-            if (value.trim()) document.getElementById('storeGrid')?.scrollIntoView({behavior:'smooth',block:'start'});
         }
         function openHomeStore(storeId) {
             const store = stores.find(item => item.id === storeId);
@@ -1673,6 +1677,7 @@
             linkActivity.unshift({id:store.id,name:store.name,url:store.url,at}); linkActivity=linkActivity.slice(0,30);
             try { localStorage.setItem('private_link_hub_v3',JSON.stringify(stores)); localStorage.setItem(LINK_ACTIVITY_KEY,JSON.stringify(linkActivity)); } catch(error) { console.warn('Could not save visit history:',error); }
             renderInsights();
+            renderHomeHub();
         }
 
         function loadLinkInsights() {
