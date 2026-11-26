@@ -202,6 +202,23 @@
             background-image:linear-gradient(90deg,#f87171,#ffffff,#b91c1c) !important;
         }
 
+
+        /* LINK Hybrid Hub refresh: simplify the first screen without removing existing tools */
+        html[data-accent="red"] [class*="from-cyan-500"][class*="to-purple-600"],
+        html[data-accent="red"] [class*="from-cyan-500"][class*="to-purple-500"] {
+            background-image:linear-gradient(110deg,#dc2626,#7f1d1d) !important;
+        }
+        #homeLaunchpad .launch-card { transition:transform .18s ease,border-color .18s ease,background .18s ease; }
+        #homeLaunchpad .launch-card:hover { transform:translateY(-2px); border-color:rgba(239,68,68,.48); background:rgba(127,29,29,.16); }
+        #homeLaunchpad .launch-card:focus-visible { outline:2px solid #f87171; outline-offset:3px; }
+        #homeLaunchpad .launch-cover { background:linear-gradient(135deg,rgba(127,29,29,.48),rgba(24,24,27,.92)); }
+        #hubNote { min-height:104px; resize:vertical; }
+        #linkInsights[open] { animation:hubReveal .18s ease-out; }
+        @keyframes hubReveal { from {opacity:.65;transform:translateY(-4px)} to {opacity:1;transform:translateY(0)} }
+        @media (max-width:640px) {
+            #homeLaunchpad .launch-card { min-height:104px; }
+            #hubNote { min-height:88px; }
+        }
     </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans selection:bg-red-500/30 selection:text-red-200 relative overflow-x-hidden">
@@ -282,6 +299,51 @@
             </p>
         </header>
 
+        <!-- LINK Hybrid Hub: daily launchpad, discover and personal widgets -->
+        <section id="homeLaunchpad" class="max-w-5xl mx-auto mb-8 space-y-5">
+            <div class="rounded-3xl border border-red-500/20 bg-gradient-to-br from-red-950/35 via-zinc-900/95 to-zinc-950 p-5 sm:p-7 shadow-2xl shadow-red-950/10">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <p class="text-[10px] sm:text-xs tracking-[.24em] uppercase font-semibold text-red-400">PERSONAL WEB HUB</p>
+                        <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">ทุกอย่างที่คุณใช้ <span class="text-red-400">เริ่มได้ที่นี่</span></h2>
+                        <p class="mt-1.5 text-sm text-zinc-400">ทางลัดไปยังเว็บไซต์สำคัญ พร้อมพื้นที่ส่วนตัวของคุณ</p>
+                    </div>
+                    <button type="button" onclick="openModal()" class="shrink-0 min-h-11 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-medium shadow-lg shadow-red-950/30 flex items-center justify-center gap-2"><i class="fa-solid fa-plus"></i> เพิ่มลิงก์ใหม่</button>
+                </div>
+                <div class="mt-5 relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"></i>
+                    <input id="homeSearchInput" type="search" autocomplete="off" oninput="syncHomeSearch(this.value)" placeholder="ค้นหาแล้วเปิดเว็บไซต์ได้ทันที..." class="w-full min-h-12 pl-11 pr-4 rounded-2xl bg-black/35 border border-white/10 focus:border-red-500/60 outline-none text-sm text-white placeholder-zinc-500">
+                    <p class="mt-2 text-[10px] text-zinc-500">เคล็ดลับ: กด Ctrl + K เพื่อเปิด Command Center ได้จากทุกหน้า</p>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+                <div><p class="text-[10px] tracking-[.2em] text-red-400 font-semibold">QUICK ACCESS</p><h3 class="text-lg font-bold text-white">เปิดใช้งานด่วน</h3></div>
+                <button type="button" onclick="toggleFavoritesFilter();document.getElementById('storeGrid').scrollIntoView({behavior:'smooth',block:'start'})" class="text-xs text-red-300 hover:text-red-200">รายการโปรดทั้งหมด <i class="fa-solid fa-arrow-right ml-1"></i></button>
+            </div>
+            <div id="homeQuickAccess" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                <div class="col-span-full rounded-2xl border border-dashed border-white/10 p-5 text-center text-sm text-zinc-500">เพิ่มรายการโปรดหรือปักหมุด เพื่อให้เข้าถึงได้จากตรงนี้</div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_.85fr] gap-4">
+                <section class="rounded-2xl border border-white/10 bg-zinc-900/60 p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 mb-3"><div><p class="text-[10px] tracking-[.18em] text-red-400 font-semibold">DISCOVER</p><h3 class="font-semibold text-white">สำรวจหมวดหมู่</h3></div><span id="homeCategoryCount" class="text-[11px] text-zinc-500"></span></div>
+                    <div id="homeDiscover" class="grid grid-cols-2 gap-2"></div>
+                </section>
+                <section class="rounded-2xl border border-white/10 bg-zinc-900/60 p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 mb-3"><div><p class="text-[10px] tracking-[.18em] text-red-400 font-semibold">PERSONAL SPACE</p><h3 class="font-semibold text-white">พื้นที่ส่วนตัว</h3></div><i class="fa-regular fa-note-sticky text-red-400"></i></div>
+                    <div class="flex items-center justify-between rounded-xl bg-black/25 border border-white/5 p-3 mb-3"><div><p class="text-[10px] text-zinc-500">เวลาท้องถิ่น</p><p id="hubClock" class="text-xl font-semibold text-white tabular-nums">--:--</p><p id="hubDate" class="text-[10px] text-zinc-500"></p></div><div class="w-10 h-10 rounded-xl bg-red-500/10 text-red-300 flex items-center justify-center"><i class="fa-regular fa-clock text-lg"></i></div></div>
+                    <label for="hubNote" class="block text-xs text-zinc-400 mb-2">โน้ตส่วนตัว (บันทึกในเบราว์เซอร์นี้)</label>
+                    <textarea id="hubNote" maxlength="1200" placeholder="จดสิ่งที่ต้องทำ หรือลิงก์ที่อยากเพิ่ม..." class="w-full rounded-xl bg-black/25 border border-white/10 p-3 text-sm text-zinc-200 placeholder-zinc-600 outline-none focus:border-red-500/50"></textarea>
+                    <div class="mt-2 flex items-center justify-between gap-2"><span id="hubNoteStatus" class="text-[10px] text-zinc-500">บันทึกอัตโนมัติ</span><button type="button" onclick="clearHubNote()" class="text-[10px] text-zinc-500 hover:text-red-300">ล้างโน้ต</button></div>
+                </section>
+            </div>
+            <section class="rounded-2xl border border-white/10 bg-zinc-900/50 p-4">
+                <div class="flex items-center justify-between gap-3 mb-3"><div><p class="text-[10px] tracking-[.18em] text-red-400 font-semibold">RECENTLY USED</p><h3 class="font-semibold text-white">เปิดล่าสุด</h3></div><span id="homeRecentCount" class="text-[10px] text-zinc-500"></span></div>
+                <div id="homeRecent" class="flex flex-wrap gap-2"><span class="text-xs text-zinc-500">ยังไม่มีประวัติการเปิดเว็บไซต์</span></div>
+            </section>
+        </section>
+
         <!-- LINK Insights -->
         <section id="linkInsights" class="max-w-5xl mx-auto mb-7 space-y-4">
           <div class="flex items-center justify-between gap-2"><div><p class="text-xs tracking-[.2em] text-red-400 font-semibold">LINK OVERVIEW</p><h2 class="text-lg font-bold">Dashboard สถิติ</h2></div><button onclick="renderInsights()" class="px-3 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs">อัปเดต</button></div>
@@ -305,7 +367,7 @@
                     id="searchInput" 
                     oninput="renderStores()" 
                     placeholder="ค้นหาชื่อร้าน, คำอธิบาย, หรือหมวดหมู่..." 
-                    class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-zinc-900/90 border border-white/10 focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 outline-none text-sm sm:text-base text-white placeholder-zinc-500 transition shadow-xl"
+                    class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-zinc-900/90 border border-white/10 focus:border-red-500/60 focus:ring-2 focus:ring-red-500/20 outline-none text-sm sm:text-base text-white placeholder-zinc-500 transition shadow-xl"
                 >
                 <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-zinc-500 hover:text-white">
                     <i class="fa-solid fa-circle-xmark"></i>
@@ -776,7 +838,7 @@
             renderCategoryDropdown();
             renderIconPicker();
             renderStores();
-            bindDynamicActions();
+            bindDynamicActions();\n        initHomeWidgets();
             bindSmartInteractions();
             loadAccentTheme();
             loadDisplayPreferences();
@@ -1549,6 +1611,61 @@
             translatePage();
         }
 
+
+        const HUB_NOTE_KEY = 'linkHubPersonalNoteV1';
+        function syncHomeSearch(value) {
+            const target = document.getElementById('searchInput');
+            if (target) { target.value = value; renderStores(); }
+            if (value.trim()) document.getElementById('storeGrid')?.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+        function openHomeStore(storeId) {
+            const store = stores.find(item => item.id === storeId);
+            if (!store || !isHttpUrl(store.url)) return;
+            recordStoreVisit(storeId);
+            window.open(formatUrl(store.url), '_blank', 'noopener,noreferrer');
+        }
+        function selectHomeCategory(category) {
+            selectCategory(category);
+            document.getElementById('storeGrid')?.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+        function renderHomeHub() {
+            const quick = document.getElementById('homeQuickAccess');
+            const discover = document.getElementById('homeDiscover');
+            const recent = document.getElementById('homeRecent');
+            if (!quick || !discover || !recent) return;
+            const priority = [...stores].filter(s => s.favorite || s.pinned)
+                .sort((a,b) => Number(Boolean(b.pinned))-Number(Boolean(a.pinned)) || Number(Boolean(b.favorite))-Number(Boolean(a.favorite)) || new Date(b.lastVisited||0)-new Date(a.lastVisited||0))
+                .slice(0,8);
+            quick.innerHTML = priority.length ? priority.map(s => '<button type="button" class="launch-card min-w-0 text-left rounded-2xl border border-white/10 bg-zinc-900/80 p-3 sm:p-4" onclick="openHomeStore(\''+escapeJsString(s.id)+'\')"><span class="launch-cover w-10 h-10 rounded-xl flex items-center justify-center text-red-300 text-lg mb-3"><i class="'+escapeHtml(s.icon||'fa-solid fa-link')+'"></i></span><span class="block text-sm font-semibold text-zinc-100 truncate">'+escapeHtml(s.name)+'</span><span class="block text-[10px] text-zinc-500 truncate mt-1">'+escapeHtml(s.category||'ทั่วไป')+'</span></button>').join('') : '<div class="col-span-full rounded-2xl border border-dashed border-white/10 p-5 text-center"><p class="text-sm text-zinc-300">ยังไม่มีทางลัดที่ปักหมุดไว้</p><p class="text-xs text-zinc-500 mt-1">กดรูปหัวใจบนการ์ด หรือแก้ไขรายการเพื่อเพิ่มในรายการโปรด</p><button type="button" onclick="document.getElementById(\'storeGrid\').scrollIntoView({behavior:\'smooth\'})" class="mt-3 text-xs text-red-300">ดูรายการทั้งหมด <i class="fa-solid fa-arrow-right ml-1"></i></button></div>';
+            const categoryCounts = categories.map(cat => ({name:cat,count:stores.filter(s=>s.category===cat).length})).filter(x=>x.count>0).slice(0,6);
+            document.getElementById('homeCategoryCount').textContent = categoryCounts.length+' หมวดหมู่';
+            discover.innerHTML = categoryCounts.length ? categoryCounts.map((item,index) => '<button type="button" onclick="selectHomeCategory(\''+escapeJsString(item.name)+'\')" class="text-left rounded-xl border border-white/5 bg-black/20 hover:bg-red-950/20 hover:border-red-500/30 p-3 transition"><span class="flex items-center justify-between gap-2"><i class="fa-solid '+(['fa-store','fa-code','fa-comments','fa-folder','fa-gamepad','fa-globe'][index%6])+' text-red-400"></i><span class="text-[10px] text-zinc-500">'+item.count+'</span></span><span class="block mt-2 text-xs font-medium text-zinc-200 truncate">'+escapeHtml(item.name)+'</span></button>').join('') : '<p class="col-span-2 text-xs text-zinc-500 py-3">เพิ่มลิงก์และจัดหมวดหมู่เพื่อเริ่มสำรวจ</p>';
+            const recentItems = linkActivity.slice(0,5).map(x => ({id:x.id,name:x.name,at:x.at}));
+            recent.innerHTML = recentItems.length ? recentItems.map(x => '<button type="button" onclick="openHomeStore(\''+escapeJsString(x.id)+'\')" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-xs text-zinc-300 hover:border-red-500/30"><i class="fa-solid fa-arrow-up-right-from-square text-red-400"></i><span class="max-w-[150px] truncate">'+escapeHtml(x.name)+'</span></button>').join('') : '<span class="text-xs text-zinc-500">ยังไม่มีประวัติการเปิดเว็บไซต์</span>';
+            document.getElementById('homeRecentCount').textContent = recentItems.length ? recentItems.length+' รายการ' : '';
+        }
+        function updateHubClock() {
+            const now = new Date();
+            const clock = document.getElementById('hubClock');
+            const date = document.getElementById('hubDate');
+            if(clock) clock.textContent = now.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+            if(date) date.textContent = now.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+        }
+        function clearHubNote() {
+            const note=document.getElementById('hubNote'); if(note) note.value='';
+            try { localStorage.removeItem(HUB_NOTE_KEY); } catch(e) {}
+            const status=document.getElementById('hubNoteStatus'); if(status) status.textContent='ล้างโน้ตแล้ว';
+        }
+        function initHomeWidgets() {
+            const note=document.getElementById('hubNote');
+            if(note) {
+                try { note.value=localStorage.getItem(HUB_NOTE_KEY)||''; } catch(e) {}
+                note.addEventListener('input',()=>{ try { localStorage.setItem(HUB_NOTE_KEY,note.value); const status=document.getElementById('hubNoteStatus'); if(status) status.textContent='บันทึกแล้ว'; } catch(e) { const status=document.getElementById('hubNoteStatus'); if(status) status.textContent='บันทึกไม่สำเร็จ'; } });
+            }
+            updateHubClock();
+            setInterval(updateHubClock,30000);
+            renderHomeHub();
+        }
 
         function recordStoreVisit(storeId) {
             const store = stores.find(item => item.id === storeId); if (!store) return;
