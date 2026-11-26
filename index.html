@@ -1640,14 +1640,26 @@
             const priority = [...stores].filter(s => s.favorite || s.pinned)
                 .sort((a,b) => Number(Boolean(b.pinned))-Number(Boolean(a.pinned)) || Number(Boolean(b.favorite))-Number(Boolean(a.favorite)) || new Date(b.lastVisited||0)-new Date(a.lastVisited||0))
                 .slice(0,8);
-            quick.innerHTML = priority.length ? priority.map(s => '<button type="button" class="launch-card min-w-0 text-left rounded-2xl border border-white/10 bg-zinc-900/80 p-3 sm:p-4" onclick="openHomeStore(\''+escapeJsString(s.id)+'\')"><span class="launch-cover w-10 h-10 rounded-xl flex items-center justify-center text-red-300 text-lg mb-3"><i class="'+escapeHtml(s.icon||'fa-solid fa-link')+'"></i></span><span class="block text-sm font-semibold text-zinc-100 truncate">'+escapeHtml(s.name)+'</span><span class="block text-[10px] text-zinc-500 truncate mt-1">'+escapeHtml(s.category||'ทั่วไป')+'</span></button>').join('') : '<div class="col-span-full rounded-2xl border border-dashed border-white/10 p-5 text-center"><p class="text-sm text-zinc-300">ยังไม่มีทางลัดที่ปักหมุดไว้</p><p class="text-xs text-zinc-500 mt-1">กดรูปหัวใจบนการ์ด หรือแก้ไขรายการเพื่อเพิ่มในรายการโปรด</p><button type="button" onclick="document.getElementById(\'storeGrid\').scrollIntoView({behavior:\'smooth\'})" class="mt-3 text-xs text-red-300">ดูรายการทั้งหมด <i class="fa-solid fa-arrow-right ml-1"></i></button></div>';
+            quick.innerHTML = priority.length ? priority.map(s =>
+                '<button type="button" data-home-store="' + escapeHtml(s.id) + '" class="launch-card min-w-0 text-left rounded-2xl border border-white/10 bg-zinc-900/80 p-3 sm:p-4">' +
+                '<span class="launch-cover w-10 h-10 rounded-xl flex items-center justify-center text-red-300 text-lg mb-3"><i class="' + escapeHtml(s.icon||'fa-solid fa-link') + '"></i></span>' +
+                '<span class="block text-sm font-semibold text-zinc-100 truncate">' + escapeHtml(s.name) + '</span>' +
+                '<span class="block text-[10px] text-zinc-500 truncate mt-1">' + escapeHtml(s.category||'ทั่วไป') + '</span></button>'
+            ).join('') : '<div class="col-span-full rounded-2xl border border-dashed border-white/10 p-5 text-center"><p class="text-sm text-zinc-300">ยังไม่มีทางลัดที่ปักหมุดไว้</p><p class="text-xs text-zinc-500 mt-1">กดรูปหัวใจบนการ์ด เพื่อเพิ่มในรายการโปรด</p><button type="button" data-home-scroll="stores" class="mt-3 text-xs text-red-300">ดูรายการทั้งหมด <i class="fa-solid fa-arrow-right ml-1"></i></button></div>';
             const categoryCounts = categories.map(cat => ({name:cat,count:stores.filter(s=>s.category===cat).length})).filter(x=>x.count>0).slice(0,6);
             document.getElementById('homeCategoryCount').textContent = categoryCounts.length+' หมวดหมู่';
-            discover.innerHTML = categoryCounts.length ? categoryCounts.map((item,index) => '<button type="button" onclick="selectHomeCategory(\''+escapeJsString(item.name)+'\')" class="text-left rounded-xl border border-white/5 bg-black/20 hover:bg-red-950/20 hover:border-red-500/30 p-3 transition"><span class="flex items-center justify-between gap-2"><i class="fa-solid '+(['fa-store','fa-code','fa-comments','fa-folder','fa-gamepad','fa-globe'][index%6])+' text-red-400"></i><span class="text-[10px] text-zinc-500">'+item.count+'</span></span><span class="block mt-2 text-xs font-medium text-zinc-200 truncate">'+escapeHtml(item.name)+'</span></button>').join('') : '<p class="col-span-2 text-xs text-zinc-500 py-3">เพิ่มลิงก์และจัดหมวดหมู่เพื่อเริ่มสำรวจ</p>';
+            discover.innerHTML = categoryCounts.length ? categoryCounts.map((item,index) =>
+                '<button type="button" data-home-category="' + escapeHtml(item.name) + '" class="text-left rounded-xl border border-white/5 bg-black/20 hover:bg-red-950/20 hover:border-red-500/30 p-3 transition">' +
+                '<span class="flex items-center justify-between gap-2"><i class="fa-solid ' + ['fa-store','fa-code','fa-comments','fa-folder','fa-gamepad','fa-globe'][index%6] + ' text-red-400"></i><span class="text-[10px] text-zinc-500">' + item.count + '</span></span>' +
+                '<span class="block mt-2 text-xs font-medium text-zinc-200 truncate">' + escapeHtml(item.name) + '</span></button>'
+            ).join('') : '<p class="col-span-2 text-xs text-zinc-500 py-3">เพิ่มลิงก์และจัดหมวดหมู่เพื่อเริ่มสำรวจ</p>';
             const recentItems = linkActivity.slice(0,5).map(x => ({id:x.id,name:x.name,at:x.at}));
-            recent.innerHTML = recentItems.length ? recentItems.map(x => '<button type="button" onclick="openHomeStore(\''+escapeJsString(x.id)+'\')" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-xs text-zinc-300 hover:border-red-500/30"><i class="fa-solid fa-arrow-up-right-from-square text-red-400"></i><span class="max-w-[150px] truncate">'+escapeHtml(x.name)+'</span></button>').join('') : '<span class="text-xs text-zinc-500">ยังไม่มีประวัติการเปิดเว็บไซต์</span>';
+            recent.innerHTML = recentItems.length ? recentItems.map(x =>
+                '<button type="button" data-home-store="' + escapeHtml(x.id) + '" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-xs text-zinc-300 hover:border-red-500/30"><i class="fa-solid fa-arrow-up-right-from-square text-red-400"></i><span class="max-w-[150px] truncate">' + escapeHtml(x.name) + '</span></button>'
+            ).join('') : '<span class="text-xs text-zinc-500">ยังไม่มีประวัติการเปิดเว็บไซต์</span>';
             document.getElementById('homeRecentCount').textContent = recentItems.length ? recentItems.length+' รายการ' : '';
         }
+
         function updateHubClock() {
             const now = new Date();
             const clock = document.getElementById('hubClock');
