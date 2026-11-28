@@ -2337,7 +2337,7 @@ button:active,a:active{transform:scale(.975)}
         <!-- Quick Search shortcut -->
         <section class="max-w-5xl mx-auto mb-3 flex flex-wrap justify-end gap-2">
             <button type="button" onclick="openDuplicateDetector()" class="px-3 py-2 rounded-xl text-xs text-red-200 bg-red-950/30 border border-red-500/25 hover:bg-red-900/40 transition"><i class="fa-solid fa-copy mr-1.5"></i>ตรวจหาลิงก์ซ้ำ <span id="duplicateCount" class="ml-1 px-1.5 py-0.5 rounded-full bg-red-500/15">0</span></button>
-            <button type="button" onclick="openQuickSearch()" class="px-3 py-2 rounded-xl text-xs text-zinc-200 bg-zinc-900 border border-white/10 hover:border-red-500/40 transition flex items-center gap-2"><i class="fa-solid fa-command text-red-400"></i> Command Palette <kbd class="px-1.5 py-0.5 rounded border border-white/15 bg-zinc-950 text-[10px]">Ctrl K</kbd></button>
+            <button type="button" onclick="openQuickSearch()" aria-keyshortcuts="Control+K" class="px-3 py-2 rounded-xl text-xs text-zinc-200 bg-zinc-900 border border-white/10 hover:border-red-500/40 transition flex items-center gap-2"><i class="fa-solid fa-command text-red-400"></i> Command Palette <kbd class="px-1.5 py-0.5 rounded border border-white/15 bg-zinc-950 text-[10px]">Ctrl K</kbd></button>
         </section>
         <!-- ช่องค้นหาเรียลไทม์ -->
         <section class="max-w-xl mx-auto mb-6">
@@ -2347,7 +2347,7 @@ button:active,a:active{transform:scale(.975)}
                 </div>
                 <input 
                     type="text" 
-                    id="searchInput" 
+                    id="searchInput" aria-keyshortcuts="/" title="กด / เพื่อค้นหา" 
                     oninput="syncLibrarySearch(this.value)" 
                     placeholder="ค้นหาชื่อร้าน, คำอธิบาย, หรือหมวดหมู่..." 
                     class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-zinc-900/90 border border-white/10 focus:border-red-500/60 focus:ring-2 focus:ring-red-500/20 outline-none text-sm sm:text-base text-white placeholder-zinc-500 transition shadow-xl"
@@ -3009,14 +3009,42 @@ button:active,a:active{transform:scale(.975)}
                 draggedStoreId = '';
             });
             document.addEventListener('keydown', event => {
-                const paletteOpen = document.getElementById('quickSearchModal').classList.contains('flex');
+                const palette = document.getElementById('quickSearchModal');
+                const paletteOpen = Boolean(palette && palette.classList.contains('flex'));
                 const typing = event.target && (event.target.matches('input,textarea,select') || event.target.isContentEditable);
-                if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); openQuickSearch(); }
-                else if (event.key === 'Escape') { closeQuickSearch(); closeWebsitePreview(); closeDuplicateDetector(); }
-                else if (paletteOpen && event.key === 'Enter') { event.preventDefault(); openQuickSearchMatch(); }
-                else if (paletteOpen && event.key === 'ArrowDown') { event.preventDefault(); moveQuickSearchSelection(1); }
-                else if (paletteOpen && event.key === 'ArrowUp') { event.preventDefault(); moveQuickSearchSelection(-1); }
-                else if (!typing && !event.ctrlKey && !event.metaKey && event.key === '/') { event.preventDefault(); openQuickSearch(); }
+                const key = String(event.key || '').toLowerCase();
+                const command = event.ctrlKey || event.metaKey;
+
+                // Global commands stay available while typing; navigation shortcuts do not.
+                if (command && key === 'k') {
+                    event.preventDefault();
+                    if (paletteOpen) closeQuickSearch(); else openQuickSearch();
+                    return;
+                }
+                if (command && key === 'n') {
+                    event.preventDefault();
+                    closeQuickSearch();
+                    openModal();
+                    return;
+                }
+                if (event.key === 'Escape') {
+                    closeQuickSearch();
+                    closeWebsitePreview();
+                    closeDuplicateDetector();
+                    return;
+                }
+                if (paletteOpen && event.key === 'Enter') { event.preventDefault(); openQuickSearchMatch(); return; }
+                if (paletteOpen && event.key === 'ArrowDown') { event.preventDefault(); moveQuickSearchSelection(1); return; }
+                if (paletteOpen && event.key === 'ArrowUp') { event.preventDefault(); moveQuickSearchSelection(-1); return; }
+
+                if (!typing && !command && !event.altKey && event.key === '/') {
+                    const search = document.getElementById('searchInput');
+                    if (search) {
+                        event.preventDefault();
+                        search.focus();
+                        search.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
             });
         }
 
