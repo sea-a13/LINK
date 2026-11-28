@@ -132,7 +132,7 @@
         html[data-accent] .accent-surface { background:var(--hub-accent-soft) !important; border-color:var(--hub-accent) !important; }
         html[data-accent] .accent-text { color:var(--hub-accent) !important; }
         html[data-accent] .accent-button { background:var(--hub-accent) !important; }
-        html[data-accent]:not([data-accent="cyan"]) .text-cyan-300,
+        html[data-accent]:not([data-accent="cyan"]) .text-red-300,
         html[data-accent]:not([data-accent="cyan"]) .text-cyan-400 { color:var(--hub-accent) !important; }
         html[data-accent]:not([data-accent="cyan"]) .bg-cyan-500 { background-color:var(--hub-accent) !important; }
         html[data-accent]:not([data-accent="cyan"]) .bg-cyan-500\/10,
@@ -1643,6 +1643,234 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  #storeGrid article[data-store-card] .link-card-topline>em{font-size:6px}
 }
 
+
+/* =========================================================
+   LINK — RED / BLACK DESIGN SYSTEM
+   Clean rebuild: restrained red accents, strong hierarchy,
+   consistent surfaces, no cosmic clutter.
+   ========================================================= */
+:root{
+  color-scheme:dark;
+  --link-red:#e11d36;
+  --link-red-bright:#ff3048;
+  --link-red-soft:rgba(225,29,54,.14);
+  --link-bg:#080808;
+  --link-panel:#111111;
+  --link-panel-2:#171717;
+  --link-line:rgba(255,255,255,.085);
+  --link-muted:#929292;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:
+    radial-gradient(ellipse at 50% -18%,rgba(150,12,30,.18),transparent 42%),
+    linear-gradient(180deg,#090909 0%,#080808 48%,#050505 100%)!important;
+  color:#f4f4f5!important;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.13;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+body>div.fixed.inset-0{opacity:.38}
+#linkCosmicDecor{display:none!important}
+nav.sticky{
+  background:rgba(8,8,8,.91)!important;
+  border-bottom:1px solid rgba(255,48,72,.22)!important;
+  box-shadow:0 10px 35px rgba(0,0,0,.28);
+  backdrop-filter:blur(18px)!important;
+}
+nav.sticky>div{min-height:68px;gap:12px}
+nav .rounded-xl.bg-gradient-to-br{background:linear-gradient(145deg,#ff3048,#790d1c)!important;box-shadow:0 5px 20px rgba(225,29,54,.2)!important}
+nav button,nav label{border-color:var(--link-line)!important;background:#151515!important;color:#c4c4c4!important}
+nav button:hover,nav label:hover{border-color:rgba(255,48,72,.45)!important;color:#fff!important;background:#211114!important}
+nav button[onclick="openModal()"]{background:linear-gradient(135deg,#f12640,#a90f25)!important;border:1px solid rgba(255,90,105,.4)!important;box-shadow:0 7px 22px rgba(225,29,54,.2)!important;color:white!important}
+main{max-width:1180px!important;padding-top:38px!important}
+.link-editorial-header{
+  position:relative;padding:4px 0 24px!important;margin-bottom:28px!important;
+  border-bottom:1px solid rgba(255,48,72,.2);
+}
+.link-header-kicker,.link-hero-overline{color:#f05b6d!important;letter-spacing:.19em!important;font-size:9px!important;font-weight:800!important}
+.link-kicker-line{background:#e11d36!important}
+.link-header-index{color:#656565!important}
+.link-header-title-row{gap:12px}
+.link-header-title-row h1{
+  color:#fff!important;font-size:clamp(27px,4vw,42px)!important;line-height:1.14!important;
+  font-weight:850!important;letter-spacing:-.045em!important;
+}
+.link-title-edit{background:#171717!important;border:1px solid var(--link-line)!important;color:#aaa!important;border-radius:10px!important}
+#hubSubtitle{color:#929292!important;font-size:13px!important;margin-top:9px!important}
+.link-command-hero{
+  position:relative!important;display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr)!important;
+  gap:24px!important;align-items:center!important;overflow:hidden!important;
+  padding:clamp(23px,4vw,42px)!important;border-radius:22px!important;
+  border:1px solid rgba(255,48,72,.25)!important;
+  background:linear-gradient(112deg,#171012 0%,#111 48%,#0c0c0c 100%)!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035)!important;
+}
+.link-command-hero:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 0% 0%,rgba(225,29,54,.18),transparent 48%),linear-gradient(135deg,transparent 65%,rgba(225,29,54,.055));
+}
+.link-command-hero:after{
+  content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;
+  background:linear-gradient(180deg,transparent,#ff3048,transparent);border-radius:4px;
+}
+.link-hero-copy,.link-hero-art,.link-hero-foot{position:relative;z-index:1}
+.link-hero-copy h2{
+  color:#fff!important;font-size:clamp(29px,4.6vw,48px)!important;line-height:1.17!important;
+  font-weight:850!important;letter-spacing:-.05em!important;margin:15px 0 12px!important;
+}
+.link-hero-copy h2 span{color:#ff4058!important;text-shadow:0 5px 25px rgba(225,29,54,.18)}
+.link-hero-description{max-width:540px;color:#a1a1aa!important;font-size:13px!important;line-height:1.85!important}
+.link-hero-version{color:#686868!important}
+.link-live-dot{background:#ff3048!important;box-shadow:0 0 12px rgba(255,48,72,.6)!important}
+.link-hero-add{
+  background:linear-gradient(135deg,#f12640,#a90f25)!important;color:#fff!important;
+  border:1px solid rgba(255,110,125,.32)!important;border-radius:11px!important;
+  box-shadow:0 7px 20px rgba(225,29,54,.2)!important;
+}
+.link-hero-browse{color:#d4d4d8!important;border:1px solid var(--link-line)!important;background:#1b1b1b!important;border-radius:11px!important}
+.link-hero-browse:hover{border-color:rgba(255,48,72,.4)!important;color:white!important}
+.link-hero-search{
+  border:1px solid rgba(255,255,255,.12)!important;background:#080808!important;
+  border-radius:12px!important;box-shadow:inset 0 1px 5px rgba(0,0,0,.35)!important;
+}
+.link-hero-search:focus-within{border-color:rgba(255,48,72,.65)!important;box-shadow:0 0 0 3px rgba(225,29,54,.1)!important}
+.link-hero-search>i{color:#e43a50!important}
+.link-hero-search input{color:#eee!important}
+.link-hero-search kbd{background:#242424!important;color:#aaa!important;border:1px solid #333!important}
+.link-search-meta{color:#666!important}
+.link-hero-art{
+  min-height:245px!important;border-radius:17px!important;
+  background:radial-gradient(circle at 50% 50%,rgba(225,29,54,.17),transparent 58%),linear-gradient(145deg,rgba(255,255,255,.035),rgba(0,0,0,.15))!important;
+  border:1px solid rgba(255,255,255,.07)!important;
+}
+.link-art-grid{opacity:.22!important}
+.link-art-orbit{border-color:rgba(255,48,72,.22)!important}
+.link-art-orbit-a{animation-duration:48s!important}
+.link-art-orbit-b{border-color:rgba(255,255,255,.1)!important}
+.link-art-core{background:radial-gradient(circle,#341018,#10090b 70%)!important;border:1px solid rgba(255,48,72,.45)!important;box-shadow:0 0 55px rgba(225,29,54,.2),inset 0 0 22px rgba(225,29,54,.12)!important}
+.link-art-core-inner span{color:#ff5267!important}
+.link-art-core-inner b{color:#fff!important}
+.link-art-core-inner small,.link-art-label,.link-art-coordinate{color:#8b777a!important}
+.link-art-node{background:#ff4058!important;box-shadow:0 0 12px #e11d36!important}
+.link-hero-foot{border-top:1px solid rgba(255,255,255,.08)!important;color:#777!important}
+.link-foot-mark{color:#ed4358!important}
+#homeQuickAccessEyebrow,.link-command-hero~div p,#homeLaunchpad section p{color:#e34a5e!important}
+#homeQuickAccessTitle,#homeLaunchpad h3{color:#f4f4f5!important}
+#homeQuickAccess>*,#homeDiscover>*{border-color:var(--link-line)!important}
+#homeLaunchpad .rounded-2xl.border-white\/10,
+#homeLaunchpad section.rounded-2xl{
+  background:linear-gradient(145deg,#141414,#101010)!important;
+  border:1px solid var(--link-line)!important;border-radius:16px!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.16)!important;
+}
+#homeLaunchpad textarea,#homeLaunchpad input{background:#090909!important;border-color:#303030!important;color:#eee!important}
+#homeLaunchpad textarea:focus,#homeLaunchpad input:focus{border-color:rgba(255,48,72,.6)!important}
+#storeGrid{gap:16px!important}
+#storeGrid article[data-store-card]{
+  --card-accent:#ef233c!important;position:relative!important;overflow:hidden!important;
+  padding:19px!important;border-radius:17px!important;
+  background:linear-gradient(155deg,#191919 0%,#121212 58%,#0e0e0e 100%)!important;
+  border:1px solid rgba(255,255,255,.09)!important;box-shadow:0 10px 28px rgba(0,0,0,.23)!important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+}
+#storeGrid article[data-store-card]:before{
+  content:"";position:absolute;top:0;left:18px;right:18px;height:2px;
+  background:linear-gradient(90deg,transparent,#e11d36,transparent);opacity:.7;
+}
+#storeGrid article[data-store-card]:after{
+  content:"";position:absolute;right:-65px;top:-85px;width:170px;height:170px;border-radius:50%;
+  border:1px solid rgba(225,29,54,.08);box-shadow:0 0 0 18px rgba(225,29,54,.018),0 0 0 38px rgba(225,29,54,.012);
+  pointer-events:none;
+}
+#storeGrid article[data-store-card]:hover{
+  transform:translateY(-4px)!important;border-color:rgba(255,48,72,.38)!important;
+  box-shadow:0 17px 38px rgba(0,0,0,.34),0 0 24px rgba(225,29,54,.07)!important;
+}
+#storeGrid article .link-card-topline{
+  display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 15px!important;
+  color:#d54a5c!important;font-size:9px!important;font-weight:800!important;letter-spacing:.13em!important;
+}
+#storeGrid article .link-card-topline>span{display:flex;align-items:center;gap:7px}
+#storeGrid article .link-card-topline>b{
+  margin-left:auto!important;color:#555!important;font-size:10px!important;font-variant-numeric:tabular-nums;
+}
+#storeGrid article .link-card-topline>em{display:none!important}
+#storeGrid article label{color:#777!important}
+#storeGrid article input[type=checkbox]{accent-color:#e11d36!important}
+#storeGrid article .flex.items-start.gap-3\.5{align-items:center!important}
+#storeGrid article .flex.items-start.gap-3\.5>div:first-child{
+  background:linear-gradient(145deg,#4a101b,#1b0b0e)!important;border:1px solid rgba(255,48,72,.26)!important;
+  color:#ff6476!important;border-radius:13px!important;box-shadow:0 6px 18px rgba(225,29,54,.12)!important;
+}
+#storeGrid article h3{color:#f4f4f5!important;font-size:15px!important;font-weight:750!important}
+#storeGrid article h3:hover{color:#ff687a!important}
+#storeGrid article span.rounded-full.border{border-color:rgba(255,48,72,.22)!important;background:rgba(225,29,54,.09)!important;color:#ef7b88!important}
+#storeGrid article p{color:#a1a1aa!important;line-height:1.7!important}
+#storeGrid article p .italic{color:#626262!important}
+#storeGrid article div.font-mono{
+  background:#090909!important;border:1px solid rgba(255,255,255,.07)!important;color:#888!important;border-radius:9px!important;
+}
+#storeGrid article .grid.grid-cols-4{
+  border-color:rgba(255,255,255,.09)!important;gap:7px!important;
+}
+#storeGrid article .grid.grid-cols-4 a[data-open-store]{
+  background:linear-gradient(135deg,#e9233d,#a80f25)!important;color:#fff!important;
+  border:1px solid rgba(255,90,110,.25)!important;border-radius:9px!important;
+  box-shadow:0 5px 14px rgba(225,29,54,.13)!important;
+}
+#storeGrid article .grid.grid-cols-4 a[data-open-store]:hover{filter:brightness(1.12)!important}
+#storeGrid article .grid.grid-cols-4 button,
+#storeGrid article .grid.grid-cols-4 a:not([data-open-store]){
+  background:#202020!important;border:1px solid rgba(255,255,255,.065)!important;
+  color:#aaa!important;border-radius:9px!important;
+}
+#storeGrid article .grid.grid-cols-4 button:hover,
+#storeGrid article .grid.grid-cols-4 a:not([data-open-store]):hover{
+  background:#321117!important;border-color:rgba(255,48,72,.3)!important;color:#ff7a89!important;
+}
+#storeGrid article>div.grid.grid-cols-2 a{
+  background:#171717!important;border:1px solid rgba(255,255,255,.08)!important;
+  color:#d0d0d0!important;border-radius:9px!important;
+}
+#storeGrid article>div.grid.grid-cols-2 a:hover{background:#291116!important;border-color:rgba(255,48,72,.3)!important;color:#ff8491!important}
+#storeGrid article .relative.h-36{background:linear-gradient(135deg,#321018,#101010)!important}
+#storeGrid article .relative.h-36>div.opacity-20{opacity:.18!important}
+#storeGrid article .relative.h-36 img{filter:saturate(.78)!important}
+#storeGrid[data-view="list"] article[data-store-card],
+#storeGrid[data-view="compact"] article[data-store-card]{border-radius:13px!important}
+button, a, input, select, textarea{accent-color:#e11d36}
+input:focus,select:focus,textarea:focus{outline-color:rgba(225,29,54,.55)!important}
+button:focus-visible,a:focus-visible{outline:2px solid #f04459!important;outline-offset:3px!important}
+::selection{background:rgba(225,29,54,.35)!important;color:#fff!important}
+::-webkit-scrollbar-thumb{background:#5b1822!important;border-radius:20px}
+::-webkit-scrollbar-thumb:hover{background:#9e2032!important}
+@media(max-width:760px){
+  main{padding-top:25px!important}
+  .link-command-hero{grid-template-columns:1fr!important;gap:18px!important}
+  .link-hero-art{min-height:190px!important;max-width:100%!important}
+  .link-hero-foot{gap:8px!important;flex-wrap:wrap!important;font-size:8px!important}
+  #storeGrid{gap:12px!important}
+  #storeGrid article[data-store-card]{padding:15px!important}
+  nav.sticky>div{min-height:60px!important}
+}
+@media(max-width:480px){
+  .link-header-title-row h1{font-size:27px!important}
+  .link-command-hero{padding:21px 17px!important}
+  .link-hero-art{min-height:165px!important}
+  nav .max-w-6xl{padding-left:12px!important;padding-right:12px!important}
+  nav .flex.items-center.gap-1\.5{gap:5px!important}
+  nav button,nav label{padding:9px!important}
+  nav button[onclick="openModal()"]{padding:10px 11px!important}
+  #storeGrid article .grid.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans selection:bg-red-500/30 selection:text-red-200 relative overflow-x-hidden">
@@ -1713,7 +1941,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
                 </button>
 
                 <!-- สลับ Light / Dark Mode -->
-                <button id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="สลับธีม" title="สลับ Light / Dark Mode" class="p-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-cyan-400 border border-white/10 transition flex items-center justify-center" aria-pressed="false">
+                <button id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="สลับธีม" title="สลับ Light / Dark Mode" class="p-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-red-300 border border-white/10 transition flex items-center justify-center" aria-pressed="false">
                     <i id="themeToggleIcon" class="fa-solid fa-sun"></i>
                     <span id="themeToggleLabel" class="hidden md:inline ml-1.5 text-xs">Light</span>
                 </button>
@@ -1850,7 +2078,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             <select id="accentThemeSelect" onchange="applyAccentTheme(this.value)" aria-label="เลือกสีธีม" class="px-3 py-2 rounded-xl bg-zinc-900 border border-white/10 text-xs text-zinc-200">
                 <option value="red">Red / Black</option><option value="cyan">Cyan</option><option value="purple">Purple</option><option value="emerald">Emerald</option><option value="rose">Rose</option><option value="amber">Amber</option><option value="blue">Blue</option>
             </select>
-            <button type="button" onclick="enableManualSort()" class="px-3 py-2 rounded-xl bg-zinc-900 border border-white/10 text-xs text-zinc-300 hover:text-cyan-300"><i class="fa-solid fa-up-down-left-right mr-1"></i>จัดเรียงด้วยการลาก</button>
+            <button type="button" onclick="enableManualSort()" class="px-3 py-2 rounded-xl bg-zinc-900 border border-white/10 text-xs text-zinc-300 hover:text-red-300"><i class="fa-solid fa-up-down-left-right mr-1"></i>จัดเรียงด้วยการลาก</button>
         </section>
         <!-- View and language preferences -->
         <section class="max-w-5xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -3033,10 +3261,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
                 const canDrag = sortMode === 'manual' && !query && !favoritesOnly && selectedCategory === 'ทั้งหมด';
                 return `
                     ${groupHeader}
-                    <article data-store-card="${escapeHtml(store.id)}" data-card-tone="${['cyan','purple','emerald','amber','rose'].includes(store.color) ? store.color : 'cyan'}" style="--card-accent:${({cyan:'#35d8ff',purple:'#c084fc',emerald:'#34d399',amber:'#fbbf24',rose:'#fb7185'})[store.color] || '#35d8ff'}" ${canDrag ? 'draggable="true"' : ''} class="group relative ${cardShapeClass} bg-zinc-900/80 border border-white/10 ${style.glow} p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 shadow-xl ${canDrag ? 'cursor-grab' : ''}">
+                    <article data-store-card="${escapeHtml(store.id)}" data-card-tone="red" style="--card-accent:#ef233c" ${canDrag ? 'draggable="true"' : ''} class="group relative ${cardShapeClass} bg-zinc-900/80 border border-white/10 ${style.glow} p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 shadow-xl ${canDrag ? 'cursor-grab' : ''}">
                         <div>
                             ${coverPanel}
-                            <div class="link-card-topline"><span><i class="fa-solid fa-satellite-dish"></i> LINK / COLLECTION</span><b>${String(cardIndex + 1).padStart(2,'0')}</b><em><i class="fa-solid fa-circle"></i> PERSONAL</em></div>
+                            <div class="link-card-topline"><span><i class="fa-solid fa-link"></i> LINK COLLECTION</span><b>${String(cardIndex + 1).padStart(2,'0')}</b></div>
                             <!-- ส่วนบนการ์ด: ไอคอน + ชื่อร้าน + ป้ายหมวดหมู่ -->
                             <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-500 cursor-pointer mb-3"><input type="checkbox" data-select-store="${escapeHtml(store.id)}" ${selectedStoreIds.has(store.id) ? 'checked' : ''} aria-label="เลือก ${escapeHtml(store.name)}" class="w-4 h-4 accent-red-500 rounded"><span>เลือก</span></label>
                             <div class="flex items-start gap-3.5 mb-3">
@@ -3047,7 +3275,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
                                     <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${style.badge} mb-1">
                                         ${escapeHtml(store.category)}
                                     </span>
-                                    <h3 class="text-base font-semibold text-white truncate group-hover:text-cyan-300 transition">
+                                    <h3 class="text-base font-semibold text-white truncate group-hover:text-red-300 transition">
                                         ${escapeHtml(store.name)}
                                     </h3>
                                     ${statusBadge}
@@ -3066,7 +3294,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
                         <!-- ปุ่มการทำงาน แยกช่องชัดเจน -->
                         <div class="grid grid-cols-4 gap-2 pt-3 border-t border-white/5">
-                            <a href="${escapeHtml(safeUrl)}" data-open-store="${escapeHtml(store.id)}" target="_blank" rel="noopener noreferrer" class="col-span-2 min-h-11 px-3 rounded-xl bg-gradient-to-r from-cyan-500/90 to-purple-600/90 hover:from-cyan-400 hover:to-purple-500 text-white font-medium text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-500/10 transition active:scale-[0.98]">
+                            <a href="${escapeHtml(safeUrl)}" data-open-store="${escapeHtml(store.id)}" target="_blank" rel="noopener noreferrer" class="col-span-2 min-h-11 px-3 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-medium text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-500/10 transition active:scale-[0.98]">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i><span>เปิดลิงก์</span>
                             </a>
                             <button type="button" data-action="copy-link" data-url="${escapeHtml(safeUrl)}" title="คัดลอกลิงก์" class="min-h-11 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 text-zinc-300 hover:text-cyan-300 text-xs flex items-center justify-center gap-2 transition active:scale-[0.98]"><i class="fa-regular fa-copy"></i><span>คัดลอก</span></button>
