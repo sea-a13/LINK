@@ -2283,6 +2283,50 @@ main,body>nav{position:relative;z-index:2}
   .link-art-core,.link-art-orbit,.link-art-grid{animation:none!important}
 }
 
+
+
+/* ACTION STRIP — one continuous horizontal toolbar */
+#storeGrid article[data-store-card] .link-card-actions{
+  display:flex!important;align-items:stretch!important;gap:0!important;
+  width:100%!important;min-width:0!important;margin-top:auto!important;
+  padding:10px 0 2px!important;border-top:1px solid rgba(255,255,255,.1)!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  overscroll-behavior-x:contain;scrollbar-width:thin;
+  scrollbar-color:rgba(244,45,82,.45) transparent;
+  -webkit-overflow-scrolling:touch;
+}
+#storeGrid article[data-store-card] .link-card-actions>*{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;gap:7px!important;min-height:40px!important;
+  padding:0 13px!important;margin:0!important;border:0!important;
+  border-right:1px solid rgba(255,255,255,.1)!important;border-radius:0!important;
+  background:transparent!important;color:#bdb6bc!important;
+  box-shadow:none!important;font-size:11px!important;font-weight:600!important;
+  line-height:1!important;text-decoration:none!important;white-space:nowrap!important;
+  transition:background .18s ease,color .18s ease!important;
+}
+#storeGrid article[data-store-card] .link-card-actions>*:first-child{
+  padding:0 16px!important;border-radius:10px 0 0 10px!important;
+  background:linear-gradient(110deg,#e11d48,#9f1239)!important;color:#fff!important;
+}
+#storeGrid article[data-store-card] .link-card-actions>*:last-child{
+  border-right:0!important;border-radius:0 10px 10px 0!important;
+}
+#storeGrid article[data-store-card] .link-card-actions>*:not(:first-child):hover{
+  background:rgba(244,35,75,.13)!important;color:#ff7189!important;
+}
+#storeGrid article[data-store-card] .link-card-actions .link-action-favorite.is-active{color:#fb7185!important}
+#storeGrid article[data-store-card] .link-card-actions .link-action-favorite[aria-pressed="true"]{color:#fb7185!important}
+#storeGrid article[data-store-card] .link-card-actions>* i{font-size:12px!important}
+#storeGrid article[data-store-card] .link-card-actions::-webkit-scrollbar{height:3px}
+#storeGrid article[data-store-card] .link-card-actions::-webkit-scrollbar-thumb{background:rgba(244,45,82,.45);border-radius:8px}
+@media(max-width:520px){
+  #storeGrid article[data-store-card] .link-card-actions>*{min-height:38px!important;padding:0 11px!important;font-size:10px!important}
+}
+html.light #storeGrid article[data-store-card] .link-card-actions{border-top-color:rgba(20,20,20,.12)!important}
+html.light #storeGrid article[data-store-card] .link-card-actions>*{color:#52525b!important;border-right-color:rgba(20,20,20,.12)!important}
+html.light #storeGrid article[data-store-card] .link-card-actions>*:first-child{color:#fff!important}
+
 </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans selection:bg-red-500/30 selection:text-red-200 relative overflow-x-hidden">
@@ -3712,16 +3756,16 @@ main,body>nav{position:relative;z-index:2}
                             </div>` : ''}
                         </div>
 
-                        <!-- ปุ่มการทำงาน แยกช่องชัดเจน -->
-                        <div class="grid grid-cols-4 gap-2 pt-3 border-t border-white/5">
-                            <a href="${escapeHtml(safeUrl)}" data-open-store="${escapeHtml(store.id)}" target="_blank" rel="noopener noreferrer" class="col-span-2 min-h-11 px-3 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-medium text-xs flex items-center justify-center gap-2 shadow-md shadow-cyan-500/10 transition active:scale-[0.98]">
+                        <!-- LINK ACTION STRIP — single horizontal toolbar -->
+                        <div class="link-card-actions" role="group" aria-label="การจัดการลิงก์">
+                            <a href="${escapeHtml(safeUrl)}" data-open-store="${escapeHtml(store.id)}" target="_blank" rel="noopener noreferrer" class="link-action-primary" title="เปิดลิงก์">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i><span>เปิดลิงก์</span>
                             </a>
-                            <button type="button" data-action="copy-link" data-url="${escapeHtml(safeUrl)}" title="คัดลอกลิงก์" class="min-h-11 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 text-zinc-300 hover:text-cyan-300 text-xs flex items-center justify-center gap-2 transition active:scale-[0.98]"><i class="fa-regular fa-copy"></i><span>คัดลอก</span></button>
-                            <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(store.id)}" aria-pressed="${Boolean(store.favorite)}" title="รายการโปรด" class="min-h-11 rounded-xl bg-zinc-800/90 hover:bg-rose-500/20 ${store.favorite ? "text-rose-300" : "text-zinc-300"} text-xs flex items-center justify-center transition active:scale-[0.98]"><i class="fa-${store.favorite ? "solid" : "regular"} fa-heart"></i></button>
-                            <button type="button" data-action="preview-store" data-id="${escapeHtml(store.id)}" title="ดูตัวอย่างเว็บไซต์" class="col-span-2 min-h-10 rounded-xl bg-zinc-800/90 hover:bg-cyan-500/20 text-zinc-300 hover:text-cyan-300 text-xs flex items-center justify-center gap-2 transition"><i class="fa-solid fa-eye"></i><span>Preview</span></button>
-                            <button type="button" data-action="edit-store" data-id="${escapeHtml(store.id)}" title="แก้ไขลิงก์" class="col-span-2 min-h-10 rounded-xl bg-zinc-800/90 hover:bg-amber-500/20 text-zinc-300 hover:text-amber-300 text-xs flex items-center justify-center gap-2 transition"><i class="fa-solid fa-pen"></i><span>แก้ไข</span></button>
-                            <button type="button" data-action="delete-store" data-id="${escapeHtml(store.id)}" title="ลบลิงก์" class="col-span-2 min-h-10 rounded-xl bg-zinc-800/90 hover:bg-red-500/20 text-zinc-300 hover:text-red-400 text-xs flex items-center justify-center gap-2 transition"><i class="fa-solid fa-trash"></i><span>ลบ</span></button>
+                            <button type="button" data-action="copy-link" data-url="${escapeHtml(safeUrl)}" title="คัดลอกลิงก์" aria-label="คัดลอกลิงก์" class="link-action-copy"><i class="fa-regular fa-copy"></i><span>คัดลอก</span></button>
+                            <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(store.id)}" aria-pressed="${Boolean(store.favorite)}" title="รายการโปรด" aria-label="รายการโปรด" class="link-action-favorite ${store.favorite ? "is-active" : ""}"><i class="fa-${store.favorite ? "solid" : "regular"} fa-heart"></i></button>
+                            <button type="button" data-action="preview-store" data-id="${escapeHtml(store.id)}" title="ดูตัวอย่างเว็บไซต์" class="link-action-preview"><i class="fa-solid fa-eye"></i><span>Preview</span></button>
+                            <button type="button" data-action="edit-store" data-id="${escapeHtml(store.id)}" title="แก้ไขลิงก์" class="link-action-edit"><i class="fa-solid fa-pen"></i><span>แก้ไข</span></button>
+                            <button type="button" data-action="delete-store" data-id="${escapeHtml(store.id)}" title="ลบลิงก์" class="link-action-delete"><i class="fa-solid fa-trash"></i><span>ลบ</span></button>
                         </div>
                         ${(store.discordUrl || store.telegramUrl) ? `
                             <div class="grid grid-cols-2 gap-2 mt-2">
