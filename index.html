@@ -1549,6 +1549,100 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:420px){.link-header-kicker{font-size:8px;letter-spacing:.15em}.link-header-index{letter-spacing:.08em}.link-hero-copy h2{font-size:32px}.link-hero-version{display:none}.link-hero-foot{gap:9px}.link-art-coordinate{right:12px;bottom:12px}}
 @media(prefers-reduced-motion:reduce){.link-live-dot,.link-art-grid,.link-art-core,.link-art-core:before,.link-art-core:after,.link-art-orbit,.link-art-node{animation:none!important}}
 
+
+/* LINK CARD — COLORFUL EDITORIAL TILES */
+#storeGrid article[data-store-card]{
+ --card-accent:#35d8ff;
+ border:1px solid color-mix(in srgb,var(--card-accent) 25%,transparent)!important;
+ background:
+   radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--card-accent) 17%,transparent),transparent 42%),
+   linear-gradient(145deg,#1b1720 0%,#111017 54%,#0c0b10 100%)!important;
+ box-shadow:0 18px 42px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.055)!important;
+}
+#storeGrid article[data-store-card]:before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+ opacity:.32;
+ background-image:linear-gradient(135deg,color-mix(in srgb,var(--card-accent) 12%,transparent),transparent 38%),
+   repeating-linear-gradient(135deg,transparent 0 16px,rgba(255,255,255,.018) 17px,transparent 18px);
+}
+#storeGrid article[data-store-card]:after{
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ width:210px;height:210px;right:-120px;top:-130px;border-radius:50%;
+ border:1px solid color-mix(in srgb,var(--card-accent) 25%,transparent);
+ box-shadow:0 0 0 17px color-mix(in srgb,var(--card-accent) 3%,transparent),0 0 0 36px color-mix(in srgb,var(--card-accent) 2%,transparent);
+ background:radial-gradient(circle,color-mix(in srgb,var(--card-accent) 13%,transparent),transparent 68%);
+ filter:none;opacity:.72;transition:transform .65s ease,opacity .4s ease;
+}
+#storeGrid article[data-store-card]:hover{
+ border-color:color-mix(in srgb,var(--card-accent) 58%,transparent)!important;
+ box-shadow:0 26px 58px rgba(0,0,0,.42),0 0 36px color-mix(in srgb,var(--card-accent) 13%,transparent),inset 0 1px rgba(255,255,255,.09)!important;
+}
+#storeGrid article[data-store-card]:hover:after{transform:scale(1.25) translate(-8px,8px);opacity:1}
+#storeGrid article[data-store-card] .link-card-topline{
+ display:flex;align-items:center;gap:8px;min-height:25px;margin:0 0 15px;
+ color:color-mix(in srgb,var(--card-accent) 82%,white 8%);
+ font:600 8px/1 Inter,sans-serif;letter-spacing:.15em;
+}
+#storeGrid article[data-store-card] .link-card-topline>span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#storeGrid article[data-store-card] .link-card-topline>span i{font-size:10px}
+#storeGrid article[data-store-card] .link-card-topline>b{
+ display:grid;place-items:center;width:25px;height:22px;margin-left:auto;
+ border:1px solid color-mix(in srgb,var(--card-accent) 30%,transparent);border-radius:7px;
+ background:color-mix(in srgb,var(--card-accent) 9%,transparent);color:#fff;font-size:9px;
+}
+#storeGrid article[data-store-card] .link-card-topline>em{
+ color:#77717e;font-size:7px;font-style:normal;letter-spacing:.13em;white-space:nowrap
+}
+#storeGrid article[data-store-card] .link-card-topline>em i{
+ color:var(--card-accent);font-size:6px;margin-right:4px;
+ animation:linkCardSignal 2.8s ease-in-out infinite;
+}
+#storeGrid article[data-store-card] .flex.items-start.gap-3\.5>div:first-child{
+ background:linear-gradient(145deg,color-mix(in srgb,var(--card-accent) 24%,#15121a),rgba(15,13,19,.96))!important;
+ border-color:color-mix(in srgb,var(--card-accent) 38%,transparent)!important;
+ color:var(--card-accent)!important;
+ box-shadow:0 9px 24px color-mix(in srgb,var(--card-accent) 13%,transparent),inset 0 1px rgba(255,255,255,.16)!important;
+}
+#storeGrid article[data-store-card] .flex.items-start.gap-3\.5>div:first-child i{
+ filter:drop-shadow(0 0 9px color-mix(in srgb,var(--card-accent) 65%,transparent))
+}
+#storeGrid article[data-store-card] .flex.items-start.gap-3\.5 span.inline-block{
+ border-color:color-mix(in srgb,var(--card-accent) 30%,transparent)!important;
+ background:color-mix(in srgb,var(--card-accent) 10%,transparent)!important;
+ color:color-mix(in srgb,var(--card-accent) 75%,white)!important;
+}
+#storeGrid article[data-store-card] h3{transition:color .25s ease,text-shadow .25s ease}
+#storeGrid article[data-store-card]:hover h3{
+ color:color-mix(in srgb,var(--card-accent) 65%,white)!important;
+ text-shadow:0 0 18px color-mix(in srgb,var(--card-accent) 22%,transparent)
+}
+#storeGrid article[data-store-card] div.grid.grid-cols-4 a.col-span-2{
+ border-color:color-mix(in srgb,var(--card-accent) 48%,transparent)!important;
+ background:linear-gradient(110deg,color-mix(in srgb,var(--card-accent) 88%,#fff 4%),color-mix(in srgb,var(--card-accent) 55%,#151019) 72%,#17121a)!important;
+ box-shadow:0 8px 22px color-mix(in srgb,var(--card-accent) 17%,transparent),inset 0 1px rgba(255,255,255,.2)!important;
+}
+#storeGrid article[data-store-card] div.grid.grid-cols-4 a.col-span-2:hover{
+ filter:brightness(1.16) saturate(1.18)!important;
+ box-shadow:0 12px 28px color-mix(in srgb,var(--card-accent) 28%,transparent)!important
+}
+#storeGrid article[data-store-card] div.grid.grid-cols-4 a,
+#storeGrid article[data-store-card] div.grid.grid-cols-4 button{
+ background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025))!important;
+}
+#storeGrid article[data-store-card] div.grid.grid-cols-4 a:hover,
+#storeGrid article[data-store-card] div.grid.grid-cols-4 button:hover{
+ border-color:color-mix(in srgb,var(--card-accent) 38%,transparent)!important;
+ background:color-mix(in srgb,var(--card-accent) 12%,#17131b)!important
+}
+@keyframes linkCardSignal{0%,100%{opacity:.5}50%{opacity:1;text-shadow:0 0 9px var(--card-accent)}}
+@media(prefers-reduced-motion:reduce){
+ #storeGrid article[data-store-card] .link-card-topline>em i{animation:none!important}
+}
+@media(max-width:520px){
+ #storeGrid article[data-store-card] .link-card-topline{gap:6px}
+ #storeGrid article[data-store-card] .link-card-topline>em{font-size:6px}
+}
+
 </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans selection:bg-red-500/30 selection:text-red-200 relative overflow-x-hidden">
@@ -2901,7 +2995,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             emptyState.classList.add('hidden');
 
             let previousGroup = '';
-            grid.innerHTML = filtered.map(store => {
+            grid.innerHTML = filtered.map((store, cardIndex) => {
                 const groupName = smartGroupMode === 'category' ? (store.category || 'ไม่ระบุหมวดหมู่') : smartGroupMode === 'tag' ? (normalizeTags(store.tags)[0] || 'ไม่มีแท็ก') : '';
                 const groupHeader = smartGroupMode !== 'none' && groupName !== previousGroup ? '<div class="col-span-full pt-3 pb-1 text-xs font-bold text-red-300 border-b border-red-500/20"><i class="fa-solid fa-folder-open mr-2"></i>' + escapeHtml(groupName) + '</div>' : '';
                 previousGroup = groupName;
@@ -2939,9 +3033,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
                 const canDrag = sortMode === 'manual' && !query && !favoritesOnly && selectedCategory === 'ทั้งหมด';
                 return `
                     ${groupHeader}
-                    <article data-store-card="${escapeHtml(store.id)}" ${canDrag ? 'draggable="true"' : ''} class="group relative ${cardShapeClass} bg-zinc-900/80 border border-white/10 ${style.glow} p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 shadow-xl ${canDrag ? 'cursor-grab' : ''}">
+                    <article data-store-card="${escapeHtml(store.id)}" data-card-tone="${['cyan','purple','emerald','amber','rose'].includes(store.color) ? store.color : 'cyan'}" style="--card-accent:${({cyan:'#35d8ff',purple:'#c084fc',emerald:'#34d399',amber:'#fbbf24',rose:'#fb7185'})[store.color] || '#35d8ff'}" ${canDrag ? 'draggable="true"' : ''} class="group relative ${cardShapeClass} bg-zinc-900/80 border border-white/10 ${style.glow} p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 shadow-xl ${canDrag ? 'cursor-grab' : ''}">
                         <div>
                             ${coverPanel}
+                            <div class="link-card-topline"><span><i class="fa-solid fa-satellite-dish"></i> LINK / COLLECTION</span><b>${String(cardIndex + 1).padStart(2,'0')}</b><em><i class="fa-solid fa-circle"></i> PERSONAL</em></div>
                             <!-- ส่วนบนการ์ด: ไอคอน + ชื่อร้าน + ป้ายหมวดหมู่ -->
                             <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-500 cursor-pointer mb-3"><input type="checkbox" data-select-store="${escapeHtml(store.id)}" ${selectedStoreIds.has(store.id) ? 'checked' : ''} aria-label="เลือก ${escapeHtml(store.name)}" class="w-4 h-4 accent-red-500 rounded"><span>เลือก</span></label>
                             <div class="flex items-start gap-3.5 mb-3">
