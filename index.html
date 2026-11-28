@@ -840,6 +840,226 @@ html.light .cosmic-sparkles i{background:#c21d43;box-shadow:0 0 7px 2px rgba(217
  #linkCosmicDecor .cosmic-meteors,#linkCosmicDecor .cosmic-comets{display:none}
 }
 
+
+
+/* COSMIC RED TAB EXPERIENCE — category, view and disclosure tabs */
+:root{
+  --tab-red:#ff3658;
+  --tab-red-soft:rgba(255,54,88,.13);
+  --tab-line:rgba(255,255,255,.1);
+}
+#categoryContainer{
+  gap:.65rem!important;
+  padding:.45rem .35rem .7rem;
+  align-items:center;
+}
+#categoryContainer button{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:42px;
+  padding:.68rem 1.12rem!important;
+  border-radius:14px!important;
+  border:1px solid rgba(255,255,255,.1)!important;
+  background:linear-gradient(145deg,rgba(30,30,37,.94),rgba(13,13,18,.96))!important;
+  color:#a1a1aa!important;
+  letter-spacing:.01em;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 5px 16px rgba(0,0,0,.16);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),color .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease!important;
+}
+#categoryContainer button:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  opacity:0;
+  background:linear-gradient(110deg,transparent 12%,rgba(255,255,255,.13) 48%,transparent 82%);
+  transform:translateX(-120%);
+  transition:transform .65s ease,opacity .25s ease;
+}
+#categoryContainer button:hover{
+  color:#fff!important;
+  border-color:rgba(255,75,105,.48)!important;
+  background:linear-gradient(145deg,rgba(75,17,32,.78),rgba(25,15,21,.98))!important;
+  transform:translateY(-3px);
+  box-shadow:0 10px 26px rgba(170,20,55,.16),inset 0 1px rgba(255,255,255,.08);
+}
+#categoryContainer button:hover:before{opacity:1;transform:translateX(120%)}
+#categoryContainer button:active{transform:translateY(-1px) scale(.97)}
+#categoryContainer button[class*="from-cyan-"],
+#categoryContainer button[class*="bg-gradient-to-r"]{
+  color:#fff!important;
+  border-color:rgba(255,92,119,.75)!important;
+  background:linear-gradient(115deg,#ff3658 0%,#c51e43 52%,#71152f 100%)!important;
+  box-shadow:0 8px 24px rgba(220,25,65,.3),inset 0 1px rgba(255,255,255,.22),inset 0 -1px rgba(0,0,0,.18)!important;
+  animation:tabActiveIn .32s cubic-bezier(.2,.8,.2,1) both;
+}
+#categoryContainer button[class*="from-cyan-"]:after,
+#categoryContainer button[class*="bg-gradient-to-r"]:after{
+  content:"";
+  position:absolute;
+  left:22%;right:22%;bottom:0;
+  height:2px;border-radius:9px;
+  background:linear-gradient(90deg,transparent,#ffd2da,transparent);
+  box-shadow:0 0 12px rgba(255,180,195,.9);
+}
+@keyframes tabActiveIn{
+  from{opacity:.72;transform:translateY(3px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+#categoryContainer button:focus-visible,
+[data-view-button]:focus-visible{
+  outline:2px solid rgba(255,95,125,.9)!important;
+  outline-offset:3px;
+}
+section.max-w-5xl.mx-auto.mb-8:has(#categoryContainer){
+  position:relative;
+  padding:12px 14px 8px;
+  border:1px solid rgba(255,255,255,.055);
+  border-radius:22px;
+  background:linear-gradient(115deg,rgba(20,15,20,.62),rgba(12,12,16,.38));
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 32px rgba(0,0,0,.1);
+}
+section.max-w-5xl.mx-auto.mb-8:has(#categoryContainer):before{
+  content:"CATEGORIES";
+  display:block;
+  margin:0 0 5px 5px;
+  color:rgba(248,113,133,.72);
+  font:600 9px/1.4 Inter,Prompt,sans-serif;
+  letter-spacing:.22em;
+}
+section.max-w-5xl.mx-auto.mb-8:has(#categoryContainer) > div{
+  gap:12px!important;
+  padding-bottom:5px;
+}
+section.max-w-5xl.mx-auto.mb-8:has(#categoryContainer) > div > div:last-child{
+  padding-left:12px;
+  margin-left:2px;
+  border-color:rgba(255,255,255,.12);
+}
+section.max-w-5xl.mx-auto.mb-8:has(#categoryContainer) > div > div:last-child button{
+  min-height:40px;
+  border-radius:13px!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+}
+section.max-w-5xl.mx-auto.mb-8:has(#categoryContainer) > div > div:last-child button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 22px rgba(200,20,55,.14);
+}
+[data-view-button]{
+  position:relative;
+  min-height:38px;
+  padding:.58rem .9rem!important;
+  border:1px solid transparent!important;
+  border-radius:12px!important;
+  transition:all .2s ease!important;
+}
+[data-view-button]:hover{
+  color:#fff!important;
+  background:rgba(190,24,55,.16)!important;
+  border-color:rgba(255,65,95,.2)!important;
+  transform:translateY(-1px);
+}
+[data-view-button].active,
+[data-view-button][aria-pressed="true"],
+[data-view-button][data-active="true"]{
+  color:#fff!important;
+  background:linear-gradient(120deg,rgba(225,35,70,.28),rgba(110,15,40,.2))!important;
+  border-color:rgba(255,75,105,.42)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 5px 18px rgba(180,20,55,.12);
+}
+details#insightsDisclosure,
+details#managementToolsDisclosure{
+  position:relative;
+  overflow:hidden;
+  border-color:rgba(255,255,255,.09)!important;
+  background:linear-gradient(135deg,rgba(27,19,25,.88),rgba(13,13,17,.82))!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.035);
+  transition:border-color .25s ease,box-shadow .25s ease,background .25s ease;
+}
+details#insightsDisclosure:hover,
+details#managementToolsDisclosure:hover,
+details#insightsDisclosure[open],
+details#managementToolsDisclosure[open]{
+  border-color:rgba(255,65,98,.28)!important;
+  box-shadow:0 16px 42px rgba(100,10,35,.14),inset 0 1px rgba(255,255,255,.05);
+}
+details#insightsDisclosure>summary,
+details#managementToolsDisclosure>summary{
+  min-height:42px;
+  padding:4px 2px;
+  border-radius:12px;
+  transition:color .2s ease;
+}
+details#insightsDisclosure>summary:hover,
+details#managementToolsDisclosure>summary:hover{color:#fff}
+details#insightsDisclosure>summary>i:last-child,
+details#managementToolsDisclosure>summary>i:last-child{
+  display:grid;
+  place-items:center;
+  width:30px;height:30px;
+  border:1px solid rgba(255,70,100,.2);
+  border-radius:10px;
+  background:rgba(180,20,55,.1);
+  transition:transform .28s ease,background .2s ease;
+}
+details#insightsDisclosure[open]>summary>i:last-child,
+details#managementToolsDisclosure[open]>summary>i:last-child{
+  transform:rotate(180deg);
+  background:rgba(220,30,65,.2);
+}
+details#insightsDisclosure[open]>section,
+details#managementToolsDisclosure[open]>section{
+  animation:tabPanelReveal .34s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes tabPanelReveal{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+html.light #categoryContainer button{
+  color:#596579!important;
+  background:linear-gradient(145deg,#fff,#f1f4f8)!important;
+  border-color:#dce3ed!important;
+  box-shadow:0 4px 12px rgba(20,35,60,.05);
+}
+html.light #categoryContainer button:hover{
+  color:#9f1239!important;
+  background:linear-gradient(145deg,#fff1f3,#ffe4e9)!important;
+  border-color:#f5a3b4!important;
+}
+html.light #categoryContainer button[class*="from-cyan-"],
+html.light #categoryContainer button[class*="bg-gradient-to-r"]{
+  color:#fff!important;
+  background:linear-gradient(115deg,#f43f5e,#be123c)!important;
+  border-color:#fb7185!important;
+  box-shadow:0 8px 20px rgba(190,18,60,.2)!important;
+}
+html.light section.max-w-5xl.mx-auto.mb-8:has(#categoryContainer){
+  background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(248,242,245,.9));
+  border-color:#e5dce2;
+  box-shadow:0 10px 28px rgba(30,20,35,.045);
+}
+html.light details#insightsDisclosure,
+html.light details#managementToolsDisclosure{
+  background:linear-gradient(135deg,#fff,#f8f5f7)!important;
+  border-color:#e4dce2!important;
+  box-shadow:0 10px 28px rgba(30,20,35,.05);
+}
+@media(max-width:640px){
+  section.max-w-5xl.mx-auto.mb-8:has(#categoryContainer){padding:10px 9px 7px;border-radius:17px}
+  #categoryContainer{gap:.48rem!important}
+  #categoryContainer button{min-height:40px;padding:.6rem .9rem!important;font-size:11px!important}
+  section.max-w-5xl.mx-auto.mb-8:has(#categoryContainer) > div > div:last-child{padding-left:9px}
+  section.max-w-5xl.mx-auto.mb-8:has(#categoryContainer) > div > div:last-child button{padding:.58rem .72rem!important;font-size:10px!important}
+  [data-view-button]{padding:.52rem .68rem!important;font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #categoryContainer button,[data-view-button],details#insightsDisclosure,details#managementToolsDisclosure,
+  details#insightsDisclosure>section,details#managementToolsDisclosure>section{
+    animation:none!important;transition:none!important;
+  }
+}
+
 </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans selection:bg-red-500/30 selection:text-red-200 relative overflow-x-hidden">
