@@ -4251,7 +4251,7 @@ main,body>nav{position:relative;z-index:2}
 
             if (storeId) {
                 const store = stores.find(s => s.id === storeId);
-                if (!store) return;
+                if (!store) { closeModal(); return; }
 
                 title.innerHTML = `<i class="fa-solid fa-pen-to-square text-purple-400"></i><span>แก้ไขข้อมูลลิงก์</span>`;
                 document.getElementById('storeId').value = store.id;
