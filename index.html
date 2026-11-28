@@ -1060,6 +1060,247 @@ html.light details#managementToolsDisclosure{
   }
 }
 
+
+
+/* LINK CARD OVERHAUL — premium site tiles with clear action hierarchy */
+#storeGrid:not([data-view="list"]):not([data-view="compact"]){
+  align-items:stretch;
+  gap:clamp(16px,1.7vw,24px)!important;
+}
+#storeGrid article[data-store-card]{
+  --card-accent:rgba(255,55,88,.72);
+  position:relative;
+  isolation:isolate;
+  min-width:0;
+  min-height:100%;
+  padding:20px!important;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.095)!important;
+  border-radius:23px!important;
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(190,24,58,.13),transparent 42%),
+    linear-gradient(150deg,rgba(29,25,31,.98),rgba(13,13,18,.99) 72%)!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045)!important;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s ease,box-shadow .28s ease,background .28s ease!important;
+}
+#storeGrid article[data-store-card]:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:0;left:18px;right:18px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,92,120,.78),rgba(255,255,255,.18),transparent);
+  opacity:.65;
+}
+#storeGrid article[data-store-card]:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:180px;height:180px;
+  top:-125px;right:-90px;
+  border-radius:50%;
+  background:rgba(239,35,75,.14);
+  filter:blur(42px);
+  opacity:.5;
+  transition:opacity .3s ease,transform .45s ease;
+}
+#storeGrid article[data-store-card]:hover{
+  transform:translateY(-7px)!important;
+  border-color:rgba(255,65,100,.42)!important;
+  box-shadow:0 24px 55px rgba(0,0,0,.34),0 0 34px rgba(190,18,60,.13),inset 0 1px rgba(255,255,255,.08)!important;
+}
+#storeGrid article[data-store-card]:hover:after{opacity:1;transform:scale(1.45)}
+#storeGrid article[data-store-card] > div:first-child{min-width:0}
+#storeGrid article[data-store-card] label:has(input[data-select-store]){
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:5px 9px;
+  margin:-3px 0 13px;
+  border:1px solid rgba(255,255,255,.075);
+  border-radius:999px;
+  background:rgba(0,0,0,.2);
+  transition:border-color .2s ease,background .2s ease;
+}
+#storeGrid article[data-store-card] label:has(input:checked){
+  color:#fecdd3!important;
+  border-color:rgba(244,63,94,.38);
+  background:rgba(190,18,60,.13);
+}
+#storeGrid article[data-store-card] label input{accent-color:#fb365b}
+#storeGrid article[data-store-card] .flex.items-start.gap-3\.5{
+  align-items:center;
+  gap:13px!important;
+  margin-bottom:14px!important;
+}
+#storeGrid article[data-store-card] .flex.items-start.gap-3\.5 > div:first-child{
+  width:54px;height:54px;
+  border-radius:17px!important;
+  border-color:rgba(255,255,255,.13)!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.15)!important;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+#storeGrid article[data-store-card]:hover .flex.items-start.gap-3\.5 > div:first-child{
+  transform:rotate(-4deg) scale(1.06);
+  box-shadow:0 10px 25px rgba(220,25,65,.16),inset 0 1px rgba(255,255,255,.2)!important;
+}
+#storeGrid article[data-store-card] h3{
+  font-size:15px!important;
+  line-height:1.45;
+  letter-spacing:-.015em;
+  overflow-wrap:anywhere;
+}
+#storeGrid article[data-store-card] .relative.h-36,
+#storeGrid article[data-store-card] .relative.h-36.-mx-5{
+  margin:-20px -20px 17px!important;
+  height:150px!important;
+  border-radius:0!important;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  background:#151116!important;
+}
+#storeGrid article[data-store-card] .relative.h-36 img{
+  filter:saturate(.9);
+  transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .4s ease!important;
+}
+#storeGrid article[data-store-card]:hover .relative.h-36 img{
+  transform:scale(1.07)!important;
+  filter:saturate(1.12);
+}
+#storeGrid article[data-store-card] .relative.h-36:after{
+  content:"";
+  position:absolute;inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,8,12,.04) 25%,rgba(8,8,12,.78) 100%);
+}
+#storeGrid article[data-store-card] p.line-clamp-2{
+  min-height:2.6rem;
+  line-height:1.65;
+  color:#a1a1aa!important;
+}
+#storeGrid article[data-store-card] div.font-mono{
+  display:flex;
+  align-items:center;
+  min-width:0;
+  padding:9px 11px!important;
+  border-radius:11px!important;
+  background:rgba(0,0,0,.28)!important;
+  border-color:rgba(255,255,255,.075)!important;
+}
+#storeGrid article[data-store-card] div.grid.grid-cols-4{
+  gap:7px!important;
+  padding-top:14px!important;
+  margin-top:auto;
+  border-color:rgba(255,255,255,.09)!important;
+}
+#storeGrid article[data-store-card] div.grid.grid-cols-4 a,
+#storeGrid article[data-store-card] div.grid.grid-cols-4 button{
+  min-width:0;
+  min-height:39px!important;
+  padding:8px 9px!important;
+  border:1px solid rgba(255,255,255,.075);
+  border-radius:12px!important;
+  background:rgba(255,255,255,.045)!important;
+  color:#cbd5e1!important;
+  font-size:11px!important;
+  font-weight:500;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease!important;
+}
+#storeGrid article[data-store-card] div.grid.grid-cols-4 a:hover,
+#storeGrid article[data-store-card] div.grid.grid-cols-4 button:hover{
+  transform:translateY(-2px);
+  border-color:rgba(255,80,110,.35)!important;
+  background:rgba(190,24,58,.14)!important;
+  color:#fff!important;
+}
+#storeGrid article[data-store-card] div.grid.grid-cols-4 a.col-span-2{
+  min-height:43px!important;
+  border-color:rgba(255,77,108,.58)!important;
+  background:linear-gradient(110deg,#f43f5e,#be123c 62%,#881337)!important;
+  color:#fff!important;
+  box-shadow:0 7px 18px rgba(190,18,60,.2),inset 0 1px rgba(255,255,255,.18)!important;
+  font-size:12px!important;
+  letter-spacing:.01em;
+}
+#storeGrid article[data-store-card] div.grid.grid-cols-4 a.col-span-2:hover{
+  background:linear-gradient(110deg,#fb536e,#e11d48 62%,#9f1239)!important;
+  box-shadow:0 10px 24px rgba(225,29,72,.3)!important;
+}
+#storeGrid article[data-store-card] div.grid.grid-cols-4 button[aria-pressed="true"]{
+  color:#fda4af!important;
+  border-color:rgba(244,63,94,.3)!important;
+  background:rgba(190,18,60,.16)!important;
+}
+#storeGrid article[data-store-card] > div.grid.grid-cols-2{
+  gap:8px!important;
+  margin-top:10px!important;
+}
+#storeGrid article[data-store-card] > div.grid.grid-cols-2 a{
+  min-height:36px;
+  border-radius:11px!important;
+  border-color:rgba(255,255,255,.09)!important;
+  font-weight:600;
+  transition:transform .2s ease,filter .2s ease!important;
+}
+#storeGrid article[data-store-card] > div.grid.grid-cols-2 a:hover{transform:translateY(-2px);filter:brightness(1.2)}
+#storeGrid[data-view="list"] article[data-store-card]{
+  padding:18px!important;
+  border-radius:19px!important;
+}
+#storeGrid[data-view="list"] article[data-store-card] .relative.h-36{
+  margin:0 0 12px!important;
+  height:105px!important;
+  border-radius:13px!important;
+}
+#storeGrid[data-view="compact"] article[data-store-card]{
+  padding:13px!important;
+  border-radius:17px!important;
+}
+#storeGrid[data-view="compact"] article[data-store-card] .flex.items-start.gap-3\.5 > div:first-child{
+  width:42px;height:42px;border-radius:13px!important;
+}
+#storeGrid[data-view="compact"] article[data-store-card] div.grid.grid-cols-4{gap:5px!important}
+#storeGrid[data-view="compact"] article[data-store-card] div.grid.grid-cols-4 a,
+#storeGrid[data-view="compact"] article[data-store-card] div.grid.grid-cols-4 button{
+  min-height:35px!important;padding:6px 5px!important;font-size:10px!important;
+}
+html.light #storeGrid article[data-store-card]{
+  background:radial-gradient(ellipse at 92% 0%,rgba(244,63,94,.075),transparent 42%),linear-gradient(150deg,#fff,#f7f7fa 80%)!important;
+  border-color:#e5dce2!important;
+  box-shadow:0 13px 32px rgba(30,20,35,.075),inset 0 1px #fff!important;
+}
+html.light #storeGrid article[data-store-card]:hover{
+  border-color:#f3a1b2!important;
+  box-shadow:0 20px 42px rgba(120,20,50,.12),0 0 24px rgba(244,63,94,.07)!important;
+}
+html.light #storeGrid article[data-store-card] label:has(input[data-select-store]){
+  color:#64748b!important;background:#f1f5f9;border-color:#e2e8f0;
+}
+html.light #storeGrid article[data-store-card] div.font-mono{
+  background:#f1f5f9!important;border-color:#e2e8f0!important;color:#64748b!important;
+}
+html.light #storeGrid article[data-store-card] div.grid.grid-cols-4 a,
+html.light #storeGrid article[data-store-card] div.grid.grid-cols-4 button{
+  background:#f1f3f7!important;border-color:#e2e8f0!important;color:#475569!important;
+}
+html.light #storeGrid article[data-store-card] div.grid.grid-cols-4 a.col-span-2{
+  background:linear-gradient(110deg,#f43f5e,#be123c)!important;color:#fff!important;border-color:#fb7185!important;
+}
+@media(max-width:640px){
+  #storeGrid:not([data-view="list"]):not([data-view="compact"]){gap:13px!important}
+  #storeGrid article[data-store-card]{padding:15px!important;border-radius:19px!important}
+  #storeGrid article[data-store-card] .relative.h-36,
+  #storeGrid article[data-store-card] .relative.h-36.-mx-5{margin:-15px -15px 14px!important;height:125px!important}
+  #storeGrid article[data-store-card] div.grid.grid-cols-4{gap:6px!important}
+  #storeGrid article[data-store-card] div.grid.grid-cols-4 a,
+  #storeGrid article[data-store-card] div.grid.grid-cols-4 button{min-height:40px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #storeGrid article[data-store-card],
+  #storeGrid article[data-store-card] *,
+  #storeGrid article[data-store-card]:before,
+  #storeGrid article[data-store-card]:after{transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans selection:bg-red-500/30 selection:text-red-200 relative overflow-x-hidden">
