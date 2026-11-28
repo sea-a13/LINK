@@ -597,8 +597,8 @@ html.light textarea:focus-visible { outline:2px solid #d92745;outline-offset:3px
                 </div>
                 <div class="mt-5 relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"></i>
-                    <input id="homeSearchInput" type="search" autocomplete="off" oninput="syncHomeSearch(this.value)" placeholder="ค้นหาแล้วเปิดเว็บไซต์ได้ทันที..." class="w-full min-h-12 pl-11 pr-4 rounded-2xl bg-black/35 border border-white/10 focus:border-red-500/60 outline-none text-sm text-white placeholder-zinc-500">
-                    <p class="mt-2 text-[10px] text-zinc-500">เคล็ดลับ: กด Ctrl + K เพื่อเปิด Command Center ได้จากทุกหน้า</p>
+                    <input id="homeSearchInput" type="search" autocomplete="off" oninput="syncHomeSearch(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();submitHomeSearch()}" placeholder="ค้นหาชื่อร้าน หมวดหมู่ หรือ URL..." aria-label="ค้นหาลิงก์ในคลัง" class="w-full min-h-12 pl-11 pr-4 rounded-2xl bg-black/35 border border-white/10 focus:border-red-500/60 outline-none text-sm text-white placeholder-zinc-500">
+                    <div class="mt-2 flex flex-wrap items-center justify-between gap-2"><p class="text-[10px] text-zinc-500">พิมพ์เพื่อกรองทันที · กด Enter เพื่อไปยังผลลัพธ์ · Ctrl + K เปิด Command Center</p><p id="homeSearchFeedback" class="text-[10px] text-red-300" aria-live="polite"></p></div>
                 </div>
             </div>
 
@@ -1923,7 +1923,26 @@ html.light textarea:focus-visible { outline:2px solid #d92745;outline-offset:3px
         const HUB_NOTE_KEY = 'linkHubPersonalNoteV1';
         function syncHomeSearch(value) {
             const target = document.getElementById('searchInput');
-            if (target) { target.value = value; renderStores(); }
+            if (target) {
+                target.value = value;
+                renderStores();
+            }
+            const feedback = document.getElementById('homeSearchFeedback');
+            if (feedback) {
+                const query = String(value || '').trim();
+                if (!query) feedback.textContent = '';
+                else {
+                    const count = document.getElementById('itemCountText')?.textContent || '';
+                    feedback.textContent = count.replace(/^แสดง\s*/, 'พบ ');
+                }
+            }
+        }
+
+        function submitHomeSearch() {
+            const input = document.getElementById('homeSearchInput');
+            if (!String(input?.value || '').trim()) return;
+            document.getElementById('storeGrid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('searchInput')?.focus({ preventScroll: true });
         }
         function openHomeStore(storeId) {
             const store = stores.find(item => item.id === storeId);
@@ -2120,6 +2139,10 @@ html.light textarea:focus-visible { outline:2px solid #d92745;outline-offset:3px
 
         function clearSearch() {
             document.getElementById('searchInput').value = '';
+            const homeSearch = document.getElementById('homeSearchInput');
+            if (homeSearch) homeSearch.value = '';
+            const feedback = document.getElementById('homeSearchFeedback');
+            if (feedback) feedback.textContent = '';
             renderStores();
         }
 
