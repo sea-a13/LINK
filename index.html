@@ -2285,52 +2285,12 @@ main,body>nav{position:relative;z-index:2}
 
 
 
-/* ACTION STRIP — one continuous horizontal toolbar */
-#storeGrid article[data-store-card] .link-card-actions{
-  display:flex!important;align-items:stretch!important;gap:0!important;
-  width:100%!important;min-width:0!important;margin-top:auto!important;
-  padding:10px 0 2px!important;border-top:1px solid rgba(255,255,255,.1)!important;
-  overflow-x:auto!important;overflow-y:hidden!important;
-  overscroll-behavior-x:contain;scrollbar-width:thin;
-  scrollbar-color:rgba(244,45,82,.45) transparent;
-  -webkit-overflow-scrolling:touch;
-}
-#storeGrid article[data-store-card] .link-card-actions>*{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 auto!important;gap:7px!important;min-height:40px!important;
-  padding:0 13px!important;margin:0!important;border:0!important;
-  border-right:1px solid rgba(255,255,255,.1)!important;border-radius:0!important;
-  background:transparent!important;color:#bdb6bc!important;
-  box-shadow:none!important;font-size:11px!important;font-weight:600!important;
-  line-height:1!important;text-decoration:none!important;white-space:nowrap!important;
-  transition:background .18s ease,color .18s ease!important;
-}
-#storeGrid article[data-store-card] .link-card-actions>*:first-child{
-  padding:0 16px!important;border-radius:10px 0 0 10px!important;
-  background:linear-gradient(110deg,#e11d48,#9f1239)!important;color:#fff!important;
-}
-#storeGrid article[data-store-card] .link-card-actions>*:last-child{
-  border-right:0!important;border-radius:0 10px 10px 0!important;
-}
-#storeGrid article[data-store-card] .link-card-actions>*:not(:first-child):hover{
-  background:rgba(244,35,75,.13)!important;color:#ff7189!important;
-}
-#storeGrid article[data-store-card] .link-card-actions .link-action-favorite.is-active{color:#fb7185!important}
-#storeGrid article[data-store-card] .link-card-actions .link-action-favorite[aria-pressed="true"]{color:#fb7185!important}
-#storeGrid article[data-store-card] .link-card-actions>* i{font-size:12px!important}
-#storeGrid article[data-store-card] .link-card-actions::-webkit-scrollbar{height:3px}
-#storeGrid article[data-store-card] .link-card-actions::-webkit-scrollbar-thumb{background:rgba(244,45,82,.45);border-radius:8px}
-@media(max-width:520px){
-  #storeGrid article[data-store-card] .link-card-actions>*{min-height:38px!important;padding:0 11px!important;font-size:10px!important}
-}
-html.light #storeGrid article[data-store-card] .link-card-actions{border-top-color:rgba(20,20,20,.12)!important}
-html.light #storeGrid article[data-store-card] .link-card-actions>*{color:#52525b!important;border-right-color:rgba(20,20,20,.12)!important}
-html.light #storeGrid article[data-store-card] .link-card-actions>*:first-child{color:#fff!important}
-
-
-
 /* LINK HORIZONTAL CARD SYSTEM — complete card redesign */
-#storeGrid{display:flex!important;flex-direction:column!important;gap:14px!important}
+/* Preserve Card / List / Compact mode instead of forcing flex. */
+#storeGrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;align-items:stretch!important}
+#storeGrid[data-view="card"],#storeGrid[data-view="list"]{grid-template-columns:minmax(0,1fr)!important}
+#storeGrid[data-view="compact"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+
 #storeGrid .link-horizontal-card{
   display:grid!important;grid-template-columns:156px minmax(0,1fr)!important;
   align-items:stretch!important;gap:0!important;width:100%!important;min-width:0!important;
@@ -2400,6 +2360,60 @@ html.light #storeGrid article[data-store-card] .link-card-actions>*:first-child{
 html.light #storeGrid .link-horizontal-card{background:linear-gradient(110deg,#fff,#f7f4f5)!important;border-color:rgba(20,20,20,.12)!important}
 html.light #storeGrid .link-card-title-wrap h3{color:#181316}
 html.light #storeGrid .link-card-description{color:#61585e}
+
+
+
+/* FINAL CARD FIXES — selector collisions, compact mode and mobile overflow */
+#storeGrid article[data-store-card].link-horizontal-card .link-card-actions{
+  display:flex!important;align-items:center!important;gap:3px!important;
+  width:100%!important;min-width:0!important;flex:1 1 auto!important;
+  margin:0!important;padding:4px!important;border:1px solid rgba(255,255,255,.09)!important;
+  border-radius:10px!important;background:rgba(0,0,0,.25)!important;
+  overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;
+}
+#storeGrid article[data-store-card].link-horizontal-card .link-card-actions::-webkit-scrollbar{display:none!important}
+#storeGrid article[data-store-card].link-horizontal-card .link-card-actions>*{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;gap:5px!important;min-height:32px!important;margin:0!important;
+  padding:0 9px!important;border:0!important;border-radius:7px!important;border-right:0!important;
+  background:transparent!important;color:#c5bdc3!important;font-size:10px!important;
+  line-height:1!important;white-space:nowrap!important;box-shadow:none!important;text-decoration:none!important;
+}
+#storeGrid article[data-store-card].link-horizontal-card .link-card-actions>*:first-child{
+  border-radius:7px!important;background:#be123c!important;color:#fff!important;padding:0 12px!important;
+}
+#storeGrid article[data-store-card].link-horizontal-card .link-card-actions>*:hover{background:rgba(225,29,72,.15)!important;color:#ff8295!important}
+#storeGrid article[data-store-card].link-horizontal-card .link-card-actions>*:first-child:hover{background:#e11d48!important;color:#fff!important}
+#storeGrid article[data-store-card].link-horizontal-card .link-card-actions .is-active,
+#storeGrid article[data-store-card].link-horizontal-card .link-card-actions [aria-pressed="true"]{color:#fb7185!important}
+#storeGrid article[data-store-card].link-horizontal-card .link-card-footer{min-width:0}
+#storeGrid article[data-store-card].link-horizontal-card .link-card-social{flex-wrap:wrap}
+#storeGrid article[data-store-card].link-horizontal-card .link-card-social a{justify-content:center}
+#storeGrid[data-view="compact"] .link-horizontal-card{grid-template-columns:64px minmax(0,1fr)!important;min-height:130px!important}
+#storeGrid[data-view="compact"] .link-card-content{padding:10px!important;gap:6px!important}
+#storeGrid[data-view="compact"] .link-card-title-wrap h3{font-size:14px!important}
+#storeGrid[data-view="compact"] .link-card-topline{display:none!important}
+#storeGrid[data-view="compact"] .link-card-description,
+#storeGrid[data-view="compact"] .link-card-tags,
+#storeGrid[data-view="compact"] .link-card-url,
+#storeGrid[data-view="compact"] .link-card-social{display:none!important}
+#storeGrid[data-view="compact"] .link-card-actions>* span{display:none!important}
+#storeGrid[data-view="compact"] .link-card-actions>*{min-width:30px!important;padding:0 7px!important}
+@media(max-width:760px){
+  #storeGrid[data-view="compact"]{grid-template-columns:minmax(0,1fr)!important}
+  #storeGrid .link-card-footer{align-items:stretch!important;flex-direction:column!important}
+  #storeGrid .link-card-social{width:100%!important}
+  #storeGrid .link-card-social a{flex:1 1 0!important}
+}
+@media(max-width:390px){
+  #storeGrid:not([data-view="compact"]) .link-horizontal-card{grid-template-columns:64px minmax(0,1fr)!important}
+  #storeGrid .link-card-content{padding:9px!important}
+  #storeGrid .link-card-title-wrap h3{font-size:13px!important}
+  #storeGrid article[data-store-card].link-horizontal-card .link-card-actions>*{padding:0 7px!important;font-size:9px!important}
+}
+html.light #storeGrid article[data-store-card].link-horizontal-card .link-card-actions{background:rgba(20,20,20,.04)!important;border-color:rgba(20,20,20,.12)!important}
+html.light #storeGrid article[data-store-card].link-horizontal-card .link-card-actions>*{color:#454047!important}
+html.light #storeGrid article[data-store-card].link-horizontal-card .link-card-actions>*:first-child{color:#fff!important}
 
 </style>
 </head>
