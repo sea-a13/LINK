@@ -8,7 +8,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
-    <title>Store Directory Hub - เว็บรวมลิงก์ส่วนตัว</title>
+    <title>LINK — Personal Web OS</title>
     <!-- โหลด Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- โหลด Font Awesome สำหรับไอคอน -->
@@ -504,7 +504,124 @@ html.light textarea:focus-visible { outline:2px solid #d92745;outline-offset:3px
   html.light *,html.light *:before,html.light *:after { transition:none!important;animation:none!important; }
 }
 
-    </style>
+    
+/* ═══════════════════════════════════════════════════════════════
+   LINK / REDLINE VISUAL EDITION — cinematic red & graphite system
+   Decorative layer only: preserves existing markup and behaviours.
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --link-red:#ff294f;--link-red-2:#b70d2d;--link-glow:rgba(255,35,75,.28);
+  --link-ink:#08090d;--link-panel:rgba(18,19,25,.82);--link-line:rgba(255,255,255,.085);
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background-color:#08090d!important;
+  background-image:
+    radial-gradient(ellipse at 8% 5%,rgba(177,12,42,.22),transparent 32%),
+    radial-gradient(ellipse at 92% 18%,rgba(83,12,29,.17),transparent 30%),
+    radial-gradient(ellipse at 50% 80%,rgba(40,12,22,.16),transparent 42%),
+    linear-gradient(145deg,#08090d 0%,#0c0d12 48%,#09090d 100%)!important;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+body:after{
+  content:"";position:fixed;inset:auto -15vw -38vw auto;width:70vw;height:70vw;border-radius:50%;
+  pointer-events:none;z-index:-1;border:1px solid rgba(255,35,75,.07);
+  box-shadow:0 0 0 42px rgba(255,35,75,.018),0 0 0 90px rgba(255,35,75,.012),0 0 120px rgba(255,35,75,.035);
+}
+::selection{background:rgba(255,35,75,.35);color:white}
+main{position:relative}
+main>header:first-child{position:relative;padding:24px 22px 27px!important;margin:12px auto 28px!important;max-width:1080px!important;border:1px solid rgba(255,255,255,.075);border-radius:26px;
+ background:linear-gradient(112deg,rgba(25,15,21,.88),rgba(13,14,19,.82) 62%,rgba(34,10,18,.72));
+ box-shadow:0 20px 65px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045);overflow:hidden}
+main>header:first-child:before{content:"";position:absolute;right:-60px;top:-130px;width:310px;height:310px;border:1px solid rgba(255,43,80,.16);border-radius:50%;box-shadow:0 0 0 24px rgba(255,43,80,.025),0 0 0 52px rgba(255,43,80,.018),0 0 75px rgba(255,43,80,.12);pointer-events:none}
+main>header:first-child:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,#ff294f 22%,#ff7188 50%,#b70d2d 78%,transparent);opacity:.8}
+#homeLaunchpad{max-width:1080px!important}
+#homeLaunchpad>div:first-child{
+ position:relative;isolation:isolate;overflow:hidden!important;padding:clamp(22px,4vw,36px)!important;
+ border:1px solid rgba(255,67,99,.3)!important;
+ background:linear-gradient(118deg,rgba(49,10,22,.96) 0%,rgba(23,15,23,.97) 48%,rgba(12,14,20,.98) 100%)!important;
+ box-shadow:0 24px 75px rgba(0,0,0,.38),0 0 55px rgba(205,18,57,.09),inset 0 1px rgba(255,255,255,.08)!important;
+}
+#homeLaunchpad>div:first-child:before{
+ content:"";position:absolute;z-index:-1;inset:-2px;opacity:.7;pointer-events:none;
+ background:radial-gradient(ellipse at 88% 12%,rgba(255,39,79,.24),transparent 38%),linear-gradient(110deg,transparent 40%,rgba(255,255,255,.025) 50%,transparent 60%);
+}
+#homeLaunchpad>div:first-child:after{content:"LINK / PERSONAL WEB OS";position:absolute;right:25px;bottom:18px;font:700 9px/1.2 ui-monospace,monospace;letter-spacing:.25em;color:rgba(255,255,255,.19);pointer-events:none}
+#homeLaunchpad h2{letter-spacing:-.045em;text-shadow:0 3px 25px rgba(255,36,78,.18)}
+#homeLaunchpad .text-red-400{color:#ff607b!important}
+#homeLaunchpad input{min-height:54px!important;border-radius:16px!important;background:rgba(4,5,9,.68)!important;border-color:rgba(255,255,255,.13)!important;box-shadow:inset 0 2px 8px rgba(0,0,0,.25),0 0 0 1px rgba(255,255,255,.015)!important}
+#homeLaunchpad input:focus{border-color:rgba(255,55,91,.72)!important;box-shadow:0 0 0 4px rgba(255,35,75,.13),0 0 30px rgba(255,35,75,.1)!important}
+button,a,[role=button]{-webkit-tap-highlight-color:transparent}
+button{transition:transform .2s ease,filter .2s ease,box-shadow .2s ease,border-color .2s ease}
+button:active{transform:translateY(1px) scale(.985)}
+button.bg-red-600,button[class*="from-red-"]{background-image:linear-gradient(135deg,#ff3459,#bd1035)!important;box-shadow:0 8px 24px rgba(205,16,53,.23)!important}
+button.bg-red-600:hover,button[class*="from-red-"]:hover{filter:brightness(1.12);box-shadow:0 11px 30px rgba(225,20,62,.34)!important}
+#storeGrid{max-width:1080px;margin-left:auto;margin-right:auto;gap:22px!important}
+#storeGrid article{
+ position:relative;overflow:hidden;border-radius:22px!important;
+ background:linear-gradient(150deg,rgba(25,26,33,.97),rgba(14,15,20,.98))!important;
+ border:1px solid rgba(255,255,255,.085)!important;
+ box-shadow:0 12px 32px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035)!important;
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s!important;
+}
+#storeGrid article:before{content:"";position:absolute;inset:0 18% auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.17),transparent);pointer-events:none}
+#storeGrid article:hover{transform:translateY(-6px)!important;border-color:rgba(255,54,91,.42)!important;box-shadow:0 22px 48px rgba(0,0,0,.34),0 0 35px rgba(255,30,70,.09)!important}
+#storeGrid article .relative.h-36{background:linear-gradient(135deg,#211018,#15151d)!important}
+#storeGrid article img{transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .4s}
+#storeGrid article:hover img{transform:scale(1.045);filter:saturate(1.12)}
+#searchInput{max-width:100%;min-height:54px!important;border-radius:17px!important;background:rgba(17,18,24,.88)!important;border-color:rgba(255,255,255,.1)!important;box-shadow:0 12px 34px rgba(0,0,0,.16)!important}
+#searchInput:focus{border-color:rgba(255,49,86,.65)!important;box-shadow:0 0 0 4px rgba(255,35,75,.11),0 12px 34px rgba(0,0,0,.2)!important}
+#sortSelect,main select,main input:not([type=checkbox]):not([type=radio]):not([type=file]),main textarea{border-radius:13px}
+#insightsDisclosure,#managementToolsDisclosure{background:linear-gradient(145deg,rgba(23,24,31,.88),rgba(13,14,19,.9))!important;border-color:rgba(255,255,255,.09)!important;box-shadow:0 14px 38px rgba(0,0,0,.13)}
+#linkInsights article{background:linear-gradient(145deg,rgba(30,22,28,.92),rgba(16,17,23,.96))!important;border-color:rgba(255,255,255,.09)!important;box-shadow:inset 0 1px rgba(255,255,255,.035),0 10px 26px rgba(0,0,0,.13)}
+#linkInsights article [id^="stat"]{text-shadow:0 0 24px rgba(255,44,83,.2)}
+#homeDiscover,#homeRecent{border-radius:22px}
+#linkUltraDock{
+ padding:9px!important;gap:7px!important;border-radius:22px!important;
+ background:rgba(13,14,20,.88)!important;border:1px solid rgba(255,255,255,.12)!important;
+ box-shadow:0 18px 55px rgba(0,0,0,.48),0 0 35px rgba(255,35,75,.08),inset 0 1px rgba(255,255,255,.07)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(1.4)!important;backdrop-filter:blur(24px) saturate(1.4)!important;
+}
+#linkUltraDock a,#linkUltraDock button{width:43px!important;height:43px!important;border-radius:14px!important;color:#a9aab4!important;transition:all .22s ease}
+#linkUltraDock a:hover,#linkUltraDock button:hover{color:#fff!important;background:rgba(255,42,81,.15)!important;box-shadow:0 0 22px rgba(255,35,75,.12)}
+#linkUltraDock a.primary,#linkUltraDock button.dock-add{background:linear-gradient(145deg,#ff3d60,#b90d32)!important;color:#fff!important;box-shadow:0 7px 22px rgba(215,16,57,.34)!important}
+#linkUltraDock .dock-tip{border:1px solid rgba(255,255,255,.12);background:#17151c;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);border-radius:9px;padding:7px 10px}
+#emptyState{max-width:900px;margin:20px auto;border-radius:24px!important;background:linear-gradient(145deg,rgba(30,18,25,.8),rgba(14,15,20,.9))!important;border-color:rgba(255,60,95,.25)!important}
+#quickSearchModal>div,#addLinkModal>div,#categoryModal>div,#hubEditModal>div,#confirmModal>div{border-radius:24px!important;border-color:rgba(255,255,255,.12)!important;box-shadow:0 30px 100px rgba(0,0,0,.62),0 0 45px rgba(255,35,75,.08)!important}
+main section,main details{scroll-margin-top:92px}
+:focus-visible{outline:2px solid #ff496a!important;outline-offset:3px}
+@media(min-width:1100px){
+ main>header:first-child{padding:29px 32px 32px!important}
+ #homeLaunchpad>div:first-child{min-height:225px}
+}
+@media(max-width:640px){
+ main>header:first-child{margin:8px 0 20px!important;padding:20px 17px 24px!important;border-radius:21px!important}
+ #homeLaunchpad>div:first-child{border-radius:23px!important}
+ #homeLaunchpad>div:first-child:after{font-size:7px;right:16px;bottom:12px}
+ #storeGrid{gap:14px!important}
+ #storeGrid article{border-radius:19px!important}
+ #linkUltraDock{bottom:max(12px,env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Light theme receives the same premium geometry without dark surfaces. */
+html.light body{background-image:radial-gradient(ellipse at 8% 4%,rgba(217,39,69,.10),transparent 32%),radial-gradient(ellipse at 92% 15%,rgba(148,163,184,.15),transparent 32%),linear-gradient(145deg,#f5f6f8,#eef0f4)!important}
+html.light main>header:first-child{background:linear-gradient(112deg,#fff7f8,#fff 58%,#fff8f9)!important;border-color:#f0d5dc!important;box-shadow:0 18px 48px rgba(80,25,40,.08)!important}
+html.light main>header:first-child:before{border-color:rgba(217,39,69,.12);box-shadow:0 0 0 24px rgba(217,39,69,.025),0 0 0 52px rgba(217,39,69,.018)}
+html.light #homeLaunchpad>div:first-child{background:linear-gradient(118deg,#fff 0%,#fff7f8 55%,#fff 100%)!important;border-color:#edc4cc!important;box-shadow:0 22px 55px rgba(100,25,42,.09)!important}
+html.light #homeLaunchpad>div:first-child:after{color:rgba(130,30,50,.22)}
+html.light #storeGrid article{border-radius:22px!important;box-shadow:0 12px 32px rgba(20,28,45,.065),inset 0 1px #fff!important}
+html.light #storeGrid article:hover{box-shadow:0 22px 48px rgba(20,28,45,.11),0 0 0 1px rgba(217,39,69,.05)!important}
+html.light #insightsDisclosure,html.light #managementToolsDisclosure{background:linear-gradient(145deg,#fff,#f8f9fb)!important;box-shadow:0 14px 38px rgba(20,28,45,.055)!important}
+html.light #linkInsights article{background:linear-gradient(145deg,#fff,#fafbfc)!important;box-shadow:0 10px 26px rgba(20,28,45,.05)!important}
+html.light #linkUltraDock{background:rgba(255,255,255,.9)!important;border-color:#e4e7ed!important;box-shadow:0 18px 45px rgba(20,28,45,.15),0 0 25px rgba(217,39,69,.05)!important}
+html.light #linkUltraDock .dock-tip{background:#fff;color:#293142;border-color:#e5e7eb}
+html.light #emptyState{background:linear-gradient(145deg,#fff,#fff8f9)!important;border-color:#e8bdc7!important}
+
+</style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans selection:bg-red-500/30 selection:text-red-200 relative overflow-x-hidden">
 
