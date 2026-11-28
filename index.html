@@ -603,7 +603,7 @@ html.light textarea:focus-visible { outline:2px solid #d92745;outline-offset:3px
             </div>
 
             <div class="flex items-center justify-between gap-3">
-                <div><p class="text-[10px] tracking-[.2em] text-red-400 font-semibold">QUICK ACCESS</p><h3 class="text-lg font-bold text-white">เปิดใช้งานด่วน</h3></div>
+                <div><p id="homeQuickAccessEyebrow" class="text-[10px] tracking-[.2em] text-red-400 font-semibold">QUICK ACCESS</p><h3 id="homeQuickAccessTitle" class="text-lg font-bold text-white">เปิดใช้งานด่วน</h3></div>
                 <button type="button" onclick="toggleFavoritesFilter();document.getElementById('storeGrid').scrollIntoView({behavior:'smooth',block:'start'})" class="text-xs text-red-300 hover:text-red-200">รายการโปรดทั้งหมด <i class="fa-solid fa-arrow-right ml-1"></i></button>
             </div>
             <div id="homeQuickAccess" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -1940,27 +1940,54 @@ html.light textarea:focus-visible { outline:2px solid #d92745;outline-offset:3px
             const discover = document.getElementById('homeDiscover');
             const recent = document.getElementById('homeRecent');
             if (!quick || !discover || !recent) return;
-            const priority = [...stores].filter(s => s.favorite || s.pinned)
-                .sort((a,b) => Number(Boolean(b.pinned))-Number(Boolean(a.pinned)) || Number(Boolean(b.favorite))-Number(Boolean(a.favorite)) || new Date(b.lastVisited||0)-new Date(a.lastVisited||0))
-                .slice(0,8);
-            quick.innerHTML = priority.length ? priority.map(s =>
-                '<button type="button" data-home-store="' + escapeHtml(s.id) + '" class="launch-card min-w-0 text-left rounded-2xl border border-white/10 bg-zinc-900/80 p-3 sm:p-4">' +
-                '<span class="launch-cover w-10 h-10 rounded-xl flex items-center justify-center text-red-300 text-lg mb-3"><i class="' + escapeHtml(s.icon||'fa-solid fa-link') + '"></i></span>' +
-                '<span class="block text-sm font-semibold text-zinc-100 truncate">' + escapeHtml(s.name) + '</span>' +
-                '<span class="block text-[10px] text-zinc-500 truncate mt-1">' + escapeHtml(s.category||'ทั่วไป') + '</span></button>'
-            ).join('') : '<div class="col-span-full rounded-2xl border border-dashed border-white/10 p-5 text-center"><p class="text-sm text-zinc-300">ยังไม่มีทางลัดที่ปักหมุดไว้</p><p class="text-xs text-zinc-500 mt-1">กดรูปหัวใจบนการ์ด เพื่อเพิ่มในรายการโปรด</p><button type="button" data-home-scroll="stores" class="mt-3 text-xs text-red-300">ดูรายการทั้งหมด <i class="fa-solid fa-arrow-right ml-1"></i></button></div>';
-            const categoryCounts = categories.map(cat => ({name:cat,count:stores.filter(s=>s.category===cat).length})).filter(x=>x.count>0).slice(0,6);
-            document.getElementById('homeCategoryCount').textContent = categoryCounts.length+' หมวดหมู่';
-            discover.innerHTML = categoryCounts.length ? categoryCounts.map((item,index) =>
+
+            // Prefer curated links, but never leave the launchpad empty when the user has saved links.
+            const curated = [...stores]
+                .filter(store => store.favorite || store.pinned)
+                .sort((a, b) =>
+                    Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) ||
+                    Number(Boolean(b.favorite)) - Number(Boolean(a.favorite)) ||
+                    new Date(b.lastVisited || 0) - new Date(a.lastVisited || 0)
+                );
+            const hasCurated = curated.length > 0;
+            const quickItems = (hasCurated ? curated : [...stores].sort((a, b) =>
+                new Date(b.lastVisited || b.createdAt || 0) - new Date(a.lastVisited || a.createdAt || 0)
+            )).slice(0, 8);
+
+            const quickTitle = document.getElementById('homeQuickAccessTitle');
+            const quickEyebrow = document.getElementById('homeQuickAccessEyebrow');
+            if (quickTitle) quickTitle.textContent = hasCurated ? 'เปิดใช้งานด่วน' : 'รายการที่เข้าถึงได้ทันที';
+            if (quickEyebrow) quickEyebrow.textContent = hasCurated ? 'QUICK ACCESS' : 'YOUR LIBRARY';
+
+            quick.innerHTML = quickItems.length ? quickItems.map(store =>
+                '<button type="button" data-home-store="' + escapeHtml(store.id) + '" class="launch-card min-w-0 text-left rounded-2xl border border-white/10 bg-zinc-900/80 p-3 sm:p-4">' +
+                '<span class="launch-cover w-10 h-10 rounded-xl flex items-center justify-center text-red-300 text-lg mb-3"><i class="' + escapeHtml(store.icon || 'fa-solid fa-link') + '"></i></span>' +
+                '<span class="block text-sm font-semibold text-zinc-100 truncate">' + escapeHtml(store.name) + '</span>' +
+                '<span class="block text-[10px] text-zinc-500 truncate mt-1">' + escapeHtml(store.category || 'ทั่วไป') + '</span></button>'
+            ).join('') : '<div class="col-span-full rounded-2xl border border-dashed border-white/10 p-6 sm:p-8 text-center">' +
+                '<span class="mx-auto mb-3 w-12 h-12 rounded-2xl bg-red-500/10 text-red-400 flex items-center justify-center text-lg"><i class="fa-solid fa-rocket"></i></span>' +
+                '<p class="text-sm font-semibold text-zinc-200">เริ่มสร้างคลังลิงก์ของคุณ</p>' +
+                '<p class="text-xs text-zinc-500 mt-1">เพิ่มเว็บไซต์ที่ใช้บ่อย แล้วเข้าถึงได้จากหน้าแรกทันที</p>' +
+                '<button type="button" onclick="openModal()" class="mt-4 inline-flex items-center gap-2 rounded-xl bg-red-600 hover:bg-red-500 px-4 py-2.5 text-xs font-semibold text-white transition"><i class="fa-solid fa-plus"></i> เพิ่มลิงก์แรก</button></div>';
+
+            const categoryCounts = categories
+                .map(category => ({ name: category, count: stores.filter(store => store.category === category).length }))
+                .filter(item => item.count > 0)
+                .slice(0, 6);
+            const categoryCount = document.getElementById('homeCategoryCount');
+            if (categoryCount) categoryCount.textContent = categoryCounts.length + ' หมวดหมู่';
+            discover.innerHTML = categoryCounts.length ? categoryCounts.map((item, index) =>
                 '<button type="button" data-home-category="' + escapeHtml(item.name) + '" class="text-left rounded-xl border border-white/5 bg-black/20 hover:bg-red-950/20 hover:border-red-500/30 p-3 transition">' +
-                '<span class="flex items-center justify-between gap-2"><i class="fa-solid ' + ['fa-store','fa-code','fa-comments','fa-folder','fa-gamepad','fa-globe'][index%6] + ' text-red-400"></i><span class="text-[10px] text-zinc-500">' + item.count + '</span></span>' +
+                '<span class="flex items-center justify-between gap-2"><i class="fa-solid ' + ['fa-store', 'fa-code', 'fa-comments', 'fa-folder', 'fa-gamepad', 'fa-globe'][index % 6] + ' text-red-400"></i><span class="text-[10px] text-zinc-500">' + item.count + '</span></span>' +
                 '<span class="block mt-2 text-xs font-medium text-zinc-200 truncate">' + escapeHtml(item.name) + '</span></button>'
-            ).join('') : '<p class="col-span-2 text-xs text-zinc-500 py-3">เพิ่มลิงก์และจัดหมวดหมู่เพื่อเริ่มสำรวจ</p>';
-            const recentItems = linkActivity.slice(0,5).map(x => ({id:x.id,name:x.name,at:x.at}));
-            recent.innerHTML = recentItems.length ? recentItems.map(x =>
-                '<button type="button" data-home-store="' + escapeHtml(x.id) + '" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-xs text-zinc-300 hover:border-red-500/30"><i class="fa-solid fa-arrow-up-right-from-square text-red-400"></i><span class="max-w-[150px] truncate">' + escapeHtml(x.name) + '</span></button>'
+            ).join('') : '<div class="col-span-2 rounded-xl border border-dashed border-white/10 p-4 text-center"><p class="text-xs text-zinc-500">หมวดหมู่จะแสดงตรงนี้เมื่อคุณเพิ่มลิงก์</p><button type="button" onclick="openCategoryModal()" class="mt-2 text-xs text-red-400 hover:text-red-300">จัดการหมวดหมู่ <i class="fa-solid fa-arrow-right ml-1"></i></button></div>';
+
+            const recentItems = linkActivity.slice(0, 5).map(item => ({ id: item.id, name: item.name, at: item.at }));
+            recent.innerHTML = recentItems.length ? recentItems.map(item =>
+                '<button type="button" data-home-store="' + escapeHtml(item.id) + '" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-xs text-zinc-300 hover:border-red-500/30"><i class="fa-solid fa-arrow-up-right-from-square text-red-400"></i><span class="max-w-[150px] truncate">' + escapeHtml(item.name) + '</span></button>'
             ).join('') : '<span class="text-xs text-zinc-500">ยังไม่มีประวัติการเปิดเว็บไซต์</span>';
-            document.getElementById('homeRecentCount').textContent = recentItems.length ? recentItems.length+' รายการ' : '';
+            const recentCount = document.getElementById('homeRecentCount');
+            if (recentCount) recentCount.textContent = recentItems.length ? recentItems.length + ' รายการ' : '';
         }
 
         function updateHubClock() {
