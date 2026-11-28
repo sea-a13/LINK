@@ -2415,6 +2415,54 @@ html.light #storeGrid article[data-store-card].link-horizontal-card .link-card-a
 html.light #storeGrid article[data-store-card].link-horizontal-card .link-card-actions>*{color:#454047!important}
 html.light #storeGrid article[data-store-card].link-horizontal-card .link-card-actions>*:first-child{color:#fff!important}
 
+
+
+/* BUTTON VISIBILITY PATCH — no more invisible text-only controls */
+button:not([class*="bg-"]):not(.link-card-actions *){
+  background-color:#191317!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  color:#d4cbd0!important;
+}
+button[class*="hover:bg-"]:not([class*="bg-"]):not(.link-card-actions *){
+  background-color:#191317!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+}
+button[class*="bg-gradient-to-"]{
+  background-image:linear-gradient(115deg,#e11d48,#881337)!important;
+  background-color:#be123c!important;
+  border:1px solid rgba(255,90,120,.45)!important;
+  color:#fff!important;
+  box-shadow:0 7px 20px rgba(190,18,60,.2)!important;
+}
+button[class*="bg-zinc-"],button[class*="bg-black/"],button[class*="bg-red-"]{
+  border-color:rgba(255,255,255,.13)!important;
+}
+button:not(:disabled):hover{
+  border-color:rgba(244,45,82,.48)!important;
+}
+button:disabled{
+  cursor:not-allowed!important;
+}
+#storeModal button:not([class*="bg-"]){
+  background:#21171c!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  color:#e5dce1!important;
+}
+#storeModal button[class*="bg-gradient-to-"]{
+  background:linear-gradient(115deg,#e11d48,#881337)!important;
+  color:#fff!important;
+}
+#categoryModal button:not([class*="bg-"]),
+#hubEditModal button:not([class*="bg-"]),
+#confirmModal button:not([class*="bg-"]),
+#quickSearchModal button:not([class*="bg-"]),
+#duplicateDetectorModal button:not([class*="bg-"]),
+#websitePreviewModal button:not([class*="bg-"]){
+  background:#21171c!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  color:#e5dce1!important;
+}
+
 </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans selection:bg-red-500/30 selection:text-red-200 relative overflow-x-hidden">
