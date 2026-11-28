@@ -2172,6 +2172,117 @@ button:active,a:active{transform:scale(.975)}
   }
 }
 
+
+
+/* ==========================================================
+   LINK REPAIR PASS — MODAL ISOLATION + HERO COMPOSITION
+   Fixes: overlay bleed-through, stacking conflicts, cramped form,
+   oversized orbital decoration. Strict red / black palette.
+   ========================================================== */
+#linkCosmicDecor{z-index:0!important}
+body>.fixed.inset-0.pointer-events-none{z-index:0!important}
+main,body>nav{position:relative;z-index:2}
+#linkUltraDock{z-index:40!important}
+
+/* Every dialog must sit above decorative layers and page content. */
+#storeModal,#quickSearchModal,#duplicateDetectorModal,
+#websitePreviewModal,#categoryModal,#hubEditModal,#confirmModal{
+  position:fixed!important;inset:0!important;z-index:10000!important;
+  isolation:isolate!important;align-items:center!important;
+  justify-content:center!important;
+  padding:clamp(12px,3vw,28px)!important;
+  background:rgba(3,3,6,.94)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+  backdrop-filter:blur(14px)!important;
+}
+#storeModal:not(.hidden),#quickSearchModal:not(.hidden),
+#duplicateDetectorModal:not(.hidden),#websitePreviewModal:not(.hidden),
+#categoryModal:not(.hidden),#hubEditModal:not(.hidden),#confirmModal:not(.hidden){
+  display:flex!important;
+}
+#storeModal>div,#quickSearchModal>div,#duplicateDetectorModal>div,
+#websitePreviewModal>div,#categoryModal>div,#hubEditModal>div,#confirmModal>div{
+  position:relative!important;z-index:1!important;
+  color:#f4f4f5!important;background:#101014!important;
+  opacity:1!important;filter:none!important;
+  border:1px solid rgba(255,55,86,.34)!important;
+  box-shadow:0 32px 100px rgba(0,0,0,.88),0 0 0 1px rgba(255,40,75,.08),0 0 55px rgba(255,25,65,.12)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+#storeModal>div{width:min(100%,620px)!important;max-height:min(92dvh,900px)!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;border-radius:22px!important}
+#storeModal>div>div:first-child{flex:0 0 auto!important;background:#141116!important;border-color:rgba(255,255,255,.09)!important}
+#storeForm{min-height:0!important;max-height:calc(92dvh - 68px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;background:#101014!important;padding:clamp(16px,3vw,25px)!important}
+#storeModal label{color:#c5bdc2!important}
+#storeModal input:not([type=hidden]),#storeModal select,#storeModal textarea{
+  color:#f4f4f5!important;background:#08080b!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  border-radius:11px!important;min-height:43px!important;
+  box-shadow:none!important;opacity:1!important;
+}
+#storeModal input:focus,#storeModal select:focus,#storeModal textarea:focus{
+  border-color:#ff365b!important;outline:0!important;
+  box-shadow:0 0 0 3px rgba(255,45,82,.13)!important;
+}
+#storeModal button{border-color:rgba(255,255,255,.12)}
+#storeModal .text-cyan-300,#storeModal .text-cyan-400,
+#storeModal .text-purple-400,#storeModal .text-emerald-400{color:#ff647d!important}
+#storeModal [class*="border-cyan-"],#storeModal [class*="bg-cyan-"]{
+  border-color:rgba(255,55,86,.24)!important;
+}
+#storeModal [class*="bg-cyan-"]{background:rgba(255,40,75,.07)!important}
+#storeModal .bg-zinc-950{background:#08080b!important}
+#storeModal .bg-zinc-900{background:#101014!important}
+#storeModal .bg-zinc-800{background:#1b171b!important}
+#storeModal .text-zinc-500{color:#898087!important}
+#storeModal .text-zinc-400{color:#b0a7ad!important}
+#quickSearchModal>div,#duplicateDetectorModal>div,
+#websitePreviewModal>div,#categoryModal>div,#hubEditModal>div,#confirmModal>div{
+  max-height:90dvh!important;overflow:auto!important;
+}
+
+/* Restore a clear, contained hero graphic instead of giant intersecting ellipses. */
+.link-hero-art{
+  min-height:270px!important;height:270px!important;max-height:270px!important;
+  overflow:hidden!important;isolation:isolate!important;
+  border-radius:18px!important;
+  background:radial-gradient(circle at 50% 52%,rgba(255,35,72,.14),transparent 48%),linear-gradient(145deg,#171116,#0b0a0e)!important;
+}
+.link-art-grid{opacity:.12!important}
+.link-art-core{width:150px!important;height:150px!important;z-index:2!important;animation:linkCoreFloat 9s ease-in-out infinite!important}
+.link-art-core:before,.link-art-core:after{inset:-9px!important}
+.link-art-orbit{
+  width:220px!important;height:220px!important;
+  border:1px solid rgba(255,52,82,.2)!important;
+  transform:rotate(-24deg) scaleY(.48)!important;
+  box-shadow:none!important;z-index:1!important;
+}
+.link-art-orbit-a{animation:linkOrbitSpin 48s linear infinite!important}
+.link-art-orbit-b{
+  width:250px!important;height:250px!important;
+  transform:rotate(58deg) scaleY(.42)!important;
+  border-color:rgba(255,255,255,.09)!important;
+  animation:linkOrbitSpin 64s linear infinite reverse!important;
+}
+.link-art-node{z-index:3!important;width:5px!important;height:5px!important}
+.link-art-node-a{top:25%!important;left:25%!important}
+.link-art-node-b{right:23%!important;top:27%!important}
+.link-art-node-c{bottom:20%!important;left:35%!important}
+.link-art-label{z-index:4!important;padding:6px 8px!important;font-size:8px!important;background:rgba(8,7,10,.94)!important;backdrop-filter:none!important}
+.link-art-label-a{top:12%!important;right:5%!important}
+.link-art-label-b{bottom:12%!important;left:5%!important}
+.link-art-coordinate{z-index:4!important;right:12px!important;bottom:10px!important;font-size:8px!important}
+@media(max-width:760px){
+  .link-hero-art{height:225px!important;min-height:225px!important}
+  .link-art-core{width:132px!important;height:132px!important}
+  .link-art-orbit{width:190px!important;height:190px!important}
+  .link-art-orbit-b{width:210px!important;height:210px!important}
+  .link-art-label-a{top:9%!important;right:3%!important}
+  .link-art-label-b{bottom:9%!important;left:3%!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .link-art-core,.link-art-orbit,.link-art-grid{animation:none!important}
+}
+
 </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans selection:bg-red-500/30 selection:text-red-200 relative overflow-x-hidden">
