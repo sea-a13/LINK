@@ -4207,6 +4207,45 @@ main,body>nav{position:relative;z-index:2}
             const modal = document.getElementById('storeModal');
             const title = document.getElementById('modalTitle');
             const form = document.getElementById('storeForm');
+
+            // Keep the dialog at the document root, outside transformed/stacked app regions.
+            if (modal.parentElement !== document.body) document.body.appendChild(modal);
+            const panel = modal.firstElementChild;
+            const forceStyle = (node, property, value) => node.style.setProperty(property, value, 'important');
+            forceStyle(modal, 'position', 'fixed');
+            forceStyle(modal, 'inset', '0');
+            forceStyle(modal, 'z-index', '2147483000');
+            forceStyle(modal, 'display', 'flex');
+            forceStyle(modal, 'align-items', 'center');
+            forceStyle(modal, 'justify-content', 'center');
+            forceStyle(modal, 'padding', '16px');
+            forceStyle(modal, 'background', 'rgba(0,0,0,.97)');
+            forceStyle(modal, 'backdrop-filter', 'none');
+            forceStyle(modal, 'opacity', '1');
+            forceStyle(modal, 'visibility', 'visible');
+            forceStyle(modal, 'pointer-events', 'auto');
+            if (panel) {
+                forceStyle(panel, 'position', 'relative');
+                forceStyle(panel, 'z-index', '1');
+                forceStyle(panel, 'width', 'min(100%, 620px)');
+                forceStyle(panel, 'max-height', '92dvh');
+                forceStyle(panel, 'background', '#101014');
+                forceStyle(panel, 'opacity', '1');
+                forceStyle(panel, 'filter', 'none');
+                forceStyle(panel, 'transform', 'none');
+                forceStyle(panel, 'backdrop-filter', 'none');
+                forceStyle(panel, 'overflow', 'hidden');
+                forceStyle(panel, 'display', 'flex');
+                forceStyle(panel, 'flex-direction', 'column');
+            }
+            forceStyle(form, 'min-height', '0');
+            forceStyle(form, 'max-height', 'calc(92dvh - 68px)');
+            forceStyle(form, 'overflow-y', 'auto');
+            forceStyle(form, 'background', '#101014');
+            forceStyle(form, 'opacity', '1');
+            document.body.dataset.linkModalOpen = 'true';
+            document.body.style.overflow = 'hidden';
+
             form.reset();
             renderCategoryDropdown();
 
@@ -4237,6 +4276,7 @@ main,body>nav{position:relative;z-index:2}
                 selectIcon('fa-solid fa-fire');
             }
 
+
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
@@ -4245,6 +4285,11 @@ main,body>nav{position:relative;z-index:2}
             const modal = document.getElementById('storeModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+            modal.style.removeProperty('display');
+            modal.style.removeProperty('background');
+            modal.style.removeProperty('z-index');
+            document.body.dataset.linkModalOpen = 'false';
+            document.body.style.overflow = '';
         }
 
         function saveStore(event) {
