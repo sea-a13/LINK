@@ -652,7 +652,7 @@ html.light textarea:focus-visible { outline:2px solid #d92745;outline-offset:3px
                 <input 
                     type="text" 
                     id="searchInput" 
-                    oninput="renderStores()" 
+                    oninput="syncLibrarySearch(this.value)" 
                     placeholder="ค้นหาชื่อร้าน, คำอธิบาย, หรือหมวดหมู่..." 
                     class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-zinc-900/90 border border-white/10 focus:border-red-500/60 focus:ring-2 focus:ring-red-500/20 outline-none text-sm sm:text-base text-white placeholder-zinc-500 transition shadow-xl"
                 >
@@ -1921,6 +1921,18 @@ html.light textarea:focus-visible { outline:2px solid #d92745;outline-offset:3px
 
 
         const HUB_NOTE_KEY = 'linkHubPersonalNoteV1';
+        function syncLibrarySearch(value) {
+            const homeInput = document.getElementById('homeSearchInput');
+            if (homeInput && homeInput.value !== value) homeInput.value = value;
+            renderStores();
+            const feedback = document.getElementById('homeSearchFeedback');
+            if (feedback) {
+                const query = String(value || '').trim();
+                const count = document.getElementById('itemCountText')?.textContent || '';
+                feedback.textContent = query ? count.replace(/^แสดง\\s*/, 'พบ ') : '';
+            }
+        }
+
         function syncHomeSearch(value) {
             const target = document.getElementById('searchInput');
             if (target) {
