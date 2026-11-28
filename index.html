@@ -2327,6 +2327,80 @@ html.light #storeGrid article[data-store-card] .link-card-actions{border-top-col
 html.light #storeGrid article[data-store-card] .link-card-actions>*{color:#52525b!important;border-right-color:rgba(20,20,20,.12)!important}
 html.light #storeGrid article[data-store-card] .link-card-actions>*:first-child{color:#fff!important}
 
+
+
+/* LINK HORIZONTAL CARD SYSTEM — complete card redesign */
+#storeGrid{display:flex!important;flex-direction:column!important;gap:14px!important}
+#storeGrid .link-horizontal-card{
+  display:grid!important;grid-template-columns:156px minmax(0,1fr)!important;
+  align-items:stretch!important;gap:0!important;width:100%!important;min-width:0!important;
+  min-height:190px!important;padding:0!important;overflow:hidden!important;
+  position:relative!important;border:1px solid rgba(255,255,255,.11)!important;
+  border-radius:18px!important;background:linear-gradient(110deg,#151116 0%,#0d0c10 48%,#111014 100%)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035)!important;
+  transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease!important;
+}
+#storeGrid .link-horizontal-card:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,#ff526d,#9f1239 70%,transparent);z-index:2}
+#storeGrid .link-horizontal-card:hover{transform:translateY(-2px)!important;border-color:rgba(255,55,85,.45)!important;box-shadow:0 18px 38px rgba(0,0,0,.4),0 0 22px rgba(225,29,72,.08)!important}
+#storeGrid .link-card-cover-slot{min-width:0;min-height:100%;position:relative;overflow:hidden;background:#09090c;border-right:1px solid rgba(255,255,255,.08)}
+#storeGrid .link-card-cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,rgba(225,29,72,.22),transparent 58%),linear-gradient(145deg,#201016,#09090c)}
+#storeGrid .link-card-cover img{width:100%;height:100%;object-fit:cover;display:block;opacity:.82;transition:transform .35s ease,opacity .35s ease}
+#storeGrid .link-horizontal-card:hover .link-card-cover img{transform:scale(1.05);opacity:1}
+#storeGrid .link-card-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 65%,rgba(12,10,13,.22)),linear-gradient(0deg,rgba(8,7,10,.35),transparent 60%);pointer-events:none}
+#storeGrid .link-card-cover>i{font-size:42px;color:#fb365b;filter:drop-shadow(0 0 18px rgba(255,30,75,.38))}
+#storeGrid .link-card-cover>span{position:absolute;bottom:12px;left:13px;color:rgba(255,255,255,.42);font-size:9px;font-weight:800;letter-spacing:.22em}
+#storeGrid .link-cover-mark{position:absolute;right:10px;top:10px;width:27px;height:27px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:rgba(5,5,8,.65);color:#fff;font-size:10px}
+#storeGrid .link-card-content{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:15px 18px!important}
+#storeGrid .link-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0}
+#storeGrid .link-card-title-wrap{min-width:0;flex:1}
+#storeGrid .link-card-topline{min-height:0!important;margin:0 0 6px!important;font-size:8px!important;letter-spacing:.16em!important}
+#storeGrid .link-card-topline>b{width:25px!important;height:21px!important}
+#storeGrid .link-card-title-wrap h3{margin:0;color:#f5f3f4;font-size:18px;font-weight:750;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#storeGrid .link-card-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px}
+#storeGrid .link-card-category,#storeGrid .link-card-fav{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid rgba(255,55,86,.28);border-radius:999px;background:rgba(225,29,72,.08);color:#ff8295;font-size:10px;font-weight:650}
+#storeGrid .link-card-fav{color:#fb7185}
+#storeGrid .link-card-select{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:6px 9px;border:1px solid rgba(255,255,255,.1);border-radius:9px;color:#9b9298;font-size:10px;cursor:pointer}
+#storeGrid .link-card-select input{accent-color:#e11d48;width:14px;height:14px}
+#storeGrid .link-card-description{margin:0!important;color:#a9a1a7;font-size:12px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#storeGrid .link-card-description span{color:#625b61;font-style:italic}
+#storeGrid .link-card-tags{display:flex;gap:5px;flex-wrap:wrap}
+#storeGrid .link-card-tags span{padding:3px 7px;border-radius:6px;background:rgba(225,29,72,.07);border:1px solid rgba(225,29,72,.17);color:#e6a0ad;font-size:9px}
+#storeGrid .link-card-url{display:flex;align-items:center;gap:8px;min-width:0;padding:7px 10px;border:1px solid rgba(255,255,255,.075);border-radius:9px;background:rgba(0,0,0,.25);color:#8f878d;font:10px/1.4 ui-monospace,monospace}
+#storeGrid .link-card-url i{color:#fb365b;flex:0 0 auto}
+#storeGrid .link-card-url span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#storeGrid .link-card-footer{display:flex;align-items:center;gap:9px;min-width:0;margin-top:2px}
+#storeGrid .link-card-actions{display:flex!important;align-items:center!important;gap:4px!important;min-width:0;flex:1;overflow-x:auto!important;overflow-y:hidden!important;padding:5px!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:11px!important;background:rgba(0,0,0,.23)!important;scrollbar-width:none}
+#storeGrid .link-card-actions::-webkit-scrollbar{display:none}
+#storeGrid .link-card-actions>*{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;flex:0 0 auto!important;min-height:32px!important;padding:0 10px!important;border:0!important;border-radius:7px!important;background:transparent!important;color:#aaa1a8!important;font-size:10px!important;font-weight:650!important;white-space:nowrap!important;text-decoration:none!important;box-shadow:none!important}
+#storeGrid .link-card-actions>*:hover{background:rgba(225,29,72,.13)!important;color:#ff7189!important}
+#storeGrid .link-card-actions>.link-action-primary{background:#be123c!important;color:#fff!important}
+#storeGrid .link-card-actions>.link-action-favorite.is-active{color:#fb7185!important}
+#storeGrid .link-card-social{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+#storeGrid .link-card-social a{display:inline-flex;align-items:center;gap:5px;padding:9px 10px;border:1px solid rgba(225,29,72,.22);border-radius:9px;background:rgba(225,29,72,.07);color:#fda4af;font-size:10px;font-weight:650;white-space:nowrap}
+#storeGrid .link-card-social a:hover{background:rgba(225,29,72,.17);color:#fff}
+@media(max-width:680px){
+ #storeGrid{gap:11px!important}
+ #storeGrid .link-horizontal-card{grid-template-columns:92px minmax(0,1fr)!important;min-height:176px!important;border-radius:14px!important}
+ #storeGrid .link-card-content{padding:11px 12px!important;gap:7px!important}
+ #storeGrid .link-card-title-wrap h3{font-size:15px}
+ #storeGrid .link-card-topline{font-size:7px!important}
+ #storeGrid .link-card-select{padding:4px 6px;font-size:9px}
+ #storeGrid .link-card-description{font-size:11px}
+ #storeGrid .link-card-footer{align-items:stretch;flex-direction:column}
+ #storeGrid .link-card-actions{width:100%;flex:none}
+ #storeGrid .link-card-social{width:100%}
+ #storeGrid .link-card-social a{flex:1;justify-content:center}
+}
+@media(max-width:390px){
+ #storeGrid .link-horizontal-card{grid-template-columns:72px minmax(0,1fr)!important}
+ #storeGrid .link-card-content{padding:9px!important}
+ #storeGrid .link-card-title-wrap h3{font-size:13px}
+ #storeGrid .link-card-actions>*{padding:0 8px!important;font-size:9px!important}
+}
+html.light #storeGrid .link-horizontal-card{background:linear-gradient(110deg,#fff,#f7f4f5)!important;border-color:rgba(20,20,20,.12)!important}
+html.light #storeGrid .link-card-title-wrap h3{color:#181316}
+html.light #storeGrid .link-card-description{color:#61585e}
+
 </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans selection:bg-red-500/30 selection:text-red-200 relative overflow-x-hidden">
@@ -3701,77 +3775,45 @@ html.light #storeGrid article[data-store-card] .link-card-actions>*:first-child{
                     unknown: { label: 'ตรวจสอบไม่ได้', cls: 'bg-red-500/10 text-red-300 border-red-500/25', icon: 'fa-circle-question' }
                 }[store.linkStatus];
                 const statusBadge = statusMeta ? '<span title="ตรวจล่าสุด: ' + escapeHtml(store.lastCheckedAt ? new Date(store.lastCheckedAt).toLocaleString('th-TH') : 'ไม่ทราบเวลา') + '" class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full border text-[10px] ' + statusMeta.cls + '"><i class="fa-solid ' + statusMeta.icon + '"></i>' + statusMeta.label + '</span>' : '';
-                const coverPanel = cardPreferences.showCover && store.coverImage && isHttpUrl(store.coverImage)
-                    ? `
-                        <div class="relative h-36 -mx-5 -mt-5 mb-4 overflow-hidden bg-zinc-950">
-                            <img src="${escapeHtml(store.coverImage)}" alt="ภาพปก ${escapeHtml(store.name)}" loading="lazy" referrerpolicy="no-referrer"
-                                 class="w-full h-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                                 onerror="this.parentElement.querySelector('.cover-fallback').classList.remove('hidden'); this.remove()">
-                            <div class="cover-fallback hidden absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-cyan-950 via-zinc-900 to-purple-950 text-zinc-400">
-                                <i class="${escapeHtml(store.icon || 'fa-solid fa-link')} text-3xl"></i>
-                                <span class="text-xs">${escapeHtml(store.name)}</span>
-                            </div>
-                            <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-zinc-950/80 to-transparent pointer-events-none"></div>
-                        </div>
-                    `
-                    : cardPreferences.showCover ? `
-                        <div class="relative h-36 -mx-5 -mt-5 mb-4 overflow-hidden bg-gradient-to-br from-cyan-950 via-zinc-900 to-purple-950 flex items-center justify-center">
-                            <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_20%_20%,#22d3ee,transparent_45%),radial-gradient(circle_at_80%_80%,#a855f7,transparent_45%)]"></div>
-                            ${faviconUrl ? `<img src="${escapeHtml(faviconUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="relative w-12 h-12 rounded-xl bg-zinc-950/70 p-2 shadow-lg" onerror="this.classList.add('hidden')">` : ''}
-                            <span class="absolute bottom-2 left-3 text-[10px] tracking-widest uppercase text-white/40">${store.coverLoading ? 'กำลังดึงภาพปก...' : 'Website preview'}</span>
-                        </div>
-                    ` : '';
+                const coverPanel = cardPreferences.showCover
+                    ? (store.coverImage && isHttpUrl(store.coverImage)
+                        ? `<div class="link-card-cover"><img src="${escapeHtml(store.coverImage)}" alt="ภาพปก ${escapeHtml(store.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="link-cover-mark"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></div>`
+                        : `<div class="link-card-cover link-card-cover-fallback"><i class="${escapeHtml(store.icon || 'fa-solid fa-link')}"></i><span>LINK</span></div>`)
+                    : `<div class="link-card-cover link-card-cover-icon"><i class="${escapeHtml(store.icon || 'fa-solid fa-link')}"></i></div>`;
 
                 const canDrag = sortMode === 'manual' && !query && !favoritesOnly && selectedCategory === 'ทั้งหมด';
                 return `
                     ${groupHeader}
-                    <article data-store-card="${escapeHtml(store.id)}" data-card-tone="red" style="--card-accent:#ef233c" ${canDrag ? 'draggable="true"' : ''} class="group relative ${cardShapeClass} bg-zinc-900/80 border border-white/10 ${style.glow} p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 shadow-xl ${canDrag ? 'cursor-grab' : ''}">
-                        <div>
-                            ${coverPanel}
-                            <div class="link-card-topline"><span><i class="fa-solid fa-link"></i> LINK COLLECTION</span><b>${String(cardIndex + 1).padStart(2,'0')}</b></div>
-                            <!-- ส่วนบนการ์ด: ไอคอน + ชื่อร้าน + ป้ายหมวดหมู่ -->
-                            <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-500 cursor-pointer mb-3"><input type="checkbox" data-select-store="${escapeHtml(store.id)}" ${selectedStoreIds.has(store.id) ? 'checked' : ''} aria-label="เลือก ${escapeHtml(store.name)}" class="w-4 h-4 accent-red-500 rounded"><span>เลือก</span></label>
-                            <div class="flex items-start gap-3.5 mb-3">
-                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${style.iconBg} border flex items-center justify-center text-lg shrink-0 shadow-inner">
-                                    <i class="${escapeHtml(store.icon || 'fa-solid fa-link')}"></i>
+                    <article data-store-card="${escapeHtml(store.id)}" data-card-tone="red" style="--card-accent:#ef233c" ${canDrag ? 'draggable="true"' : ''} class="link-horizontal-card group ${cardShapeClass} ${canDrag ? 'cursor-grab' : ''}">
+                        <div class="link-card-cover-slot">${coverPanel}</div>
+                        <div class="link-card-content">
+                            <div class="link-card-heading">
+                                <div class="link-card-title-wrap">
+                                    <div class="link-card-topline"><span><i class="fa-solid fa-link"></i> LINK COLLECTION</span><b>${String(cardIndex + 1).padStart(2,'0')}</b></div>
+                                    <h3>${escapeHtml(store.name)}</h3>
+                                    <div class="link-card-meta">
+                                        <span class="link-card-category">${escapeHtml(store.category)}</span>
+                                        ${statusBadge}
+                                        ${store.favorite ? '<span class="link-card-fav"><i class="fa-solid fa-heart"></i> FAVORITE</span>' : ''}
+                                    </div>
                                 </div>
-                                <div class="min-w-0 flex-1">
-                                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${style.badge} mb-1">
-                                        ${escapeHtml(store.category)}
-                                    </span>
-                                    <h3 class="text-base font-semibold text-white truncate group-hover:text-red-300 transition">
-                                        ${escapeHtml(store.name)}
-                                    </h3>
-                                    ${statusBadge}
-                                    ${Array.isArray(store.tags) && store.tags.length ? `<div class="flex flex-wrap gap-1 mt-1.5">${store.tags.slice(0,5).map(tag => `<span class="px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-[10px]">${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
-                                </div>
+                                <label class="link-card-select" title="เลือกรายการ"><input type="checkbox" data-select-store="${escapeHtml(store.id)}" ${selectedStoreIds.has(store.id) ? 'checked' : ''} aria-label="เลือก ${escapeHtml(store.name)}"><span>เลือก</span></label>
                             </div>
-
-                            <!-- คำอธิบาย -->
-                            ${cardPreferences.showDescription ? `<p class="text-xs sm:text-sm text-zinc-400 line-clamp-2 min-h-[2.5rem] mb-3">
-                                ${store.description ? escapeHtml(store.description) : '<span class="text-zinc-600 italic">ไม่มีคำอธิบายเพิ่มเติม</span>'}
-                            </p>` : ''}
-                            ${cardPreferences.showUrl ? `<div class="px-3 py-2 rounded-xl bg-zinc-950/90 border border-white/5 text-[11px] text-zinc-400 truncate mb-4 font-mono">
-                                <i class="fa-solid fa-globe text-zinc-600 mr-1.5"></i>${escapeHtml(store.url)}
-                            </div>` : ''}
+                            ${cardPreferences.showDescription ? `<p class="link-card-description">${store.description ? escapeHtml(store.description) : '<span>ไม่มีคำอธิบายเพิ่มเติม</span>'}</p>` : ''}
+                            ${Array.isArray(store.tags) && store.tags.length ? `<div class="link-card-tags">${store.tags.slice(0,5).map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
+                            ${cardPreferences.showUrl ? `<div class="link-card-url"><i class="fa-solid fa-globe"></i><span>${escapeHtml(store.url)}</span></div>` : ''}
+                            <div class="link-card-footer">
+                                <div class="link-card-actions" role="group" aria-label="การจัดการลิงก์">
+                                    <a href="${escapeHtml(safeUrl)}" data-open-store="${escapeHtml(store.id)}" target="_blank" rel="noopener noreferrer" class="link-action-primary" title="เปิดลิงก์"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>เปิด</span></a>
+                                    <button type="button" data-action="copy-link" data-url="${escapeHtml(safeUrl)}" title="คัดลอกลิงก์" aria-label="คัดลอก"><i class="fa-regular fa-copy"></i><span>คัดลอก</span></button>
+                                    <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(store.id)}" aria-pressed="${Boolean(store.favorite)}" title="รายการโปรด" aria-label="รายการโปรด" class="${store.favorite ? 'is-active' : ''}"><i class="fa-${store.favorite ? 'solid' : 'regular'} fa-heart"></i></button>
+                                    <button type="button" data-action="preview-store" data-id="${escapeHtml(store.id)}" title="ดูตัวอย่าง"><i class="fa-solid fa-eye"></i><span>Preview</span></button>
+                                    <button type="button" data-action="edit-store" data-id="${escapeHtml(store.id)}" title="แก้ไข"><i class="fa-solid fa-pen"></i><span>แก้ไข</span></button>
+                                    <button type="button" data-action="delete-store" data-id="${escapeHtml(store.id)}" title="ลบ"><i class="fa-solid fa-trash"></i><span>ลบ</span></button>
+                                </div>
+                                ${(store.discordUrl || store.telegramUrl) ? `<div class="link-card-social">${store.discordUrl && isHttpUrl(store.discordUrl) ? `<a href="${escapeHtml(store.discordUrl)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord"></i> Discord</a>` : ''}${store.telegramUrl && isHttpUrl(store.telegramUrl) ? `<a href="${escapeHtml(store.telegramUrl)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i> Telegram</a>` : ''}</div>` : ''}
+                            </div>
                         </div>
-
-                        <!-- LINK ACTION STRIP — single horizontal toolbar -->
-                        <div class="link-card-actions" role="group" aria-label="การจัดการลิงก์">
-                            <a href="${escapeHtml(safeUrl)}" data-open-store="${escapeHtml(store.id)}" target="_blank" rel="noopener noreferrer" class="link-action-primary" title="เปิดลิงก์">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i><span>เปิดลิงก์</span>
-                            </a>
-                            <button type="button" data-action="copy-link" data-url="${escapeHtml(safeUrl)}" title="คัดลอกลิงก์" aria-label="คัดลอกลิงก์" class="link-action-copy"><i class="fa-regular fa-copy"></i><span>คัดลอก</span></button>
-                            <button type="button" data-action="toggle-favorite" data-id="${escapeHtml(store.id)}" aria-pressed="${Boolean(store.favorite)}" title="รายการโปรด" aria-label="รายการโปรด" class="link-action-favorite ${store.favorite ? "is-active" : ""}"><i class="fa-${store.favorite ? "solid" : "regular"} fa-heart"></i></button>
-                            <button type="button" data-action="preview-store" data-id="${escapeHtml(store.id)}" title="ดูตัวอย่างเว็บไซต์" class="link-action-preview"><i class="fa-solid fa-eye"></i><span>Preview</span></button>
-                            <button type="button" data-action="edit-store" data-id="${escapeHtml(store.id)}" title="แก้ไขลิงก์" class="link-action-edit"><i class="fa-solid fa-pen"></i><span>แก้ไข</span></button>
-                            <button type="button" data-action="delete-store" data-id="${escapeHtml(store.id)}" title="ลบลิงก์" class="link-action-delete"><i class="fa-solid fa-trash"></i><span>ลบ</span></button>
-                        </div>
-                        ${(store.discordUrl || store.telegramUrl) ? `
-                            <div class="grid grid-cols-2 gap-2 mt-2">
-                                ${store.discordUrl && isHttpUrl(store.discordUrl) ? `<a href="${escapeHtml(store.discordUrl)}" target="_blank" rel="noopener noreferrer" class="py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 hover:bg-red-500/20 text-xs flex items-center justify-center gap-2"><i class="fa-brands fa-discord"></i> Discord</a>` : ''}
-                                ${store.telegramUrl && isHttpUrl(store.telegramUrl) ? `<a href="${escapeHtml(store.telegramUrl)}" target="_blank" rel="noopener noreferrer" class="py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 hover:bg-red-500/20 text-xs flex items-center justify-center gap-2"><i class="fa-brands fa-telegram"></i> Telegram</a>` : ''}
-                            </div>` : ''}
                     </article>
                 `;
             }).join('');
