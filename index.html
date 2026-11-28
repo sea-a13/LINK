@@ -2463,6 +2463,42 @@ button:disabled{
   color:#e5dce1!important;
 }
 
+
+
+/* COMMAND PALETTE — force fully opaque surfaces */
+#quickSearchModal{
+  position:fixed!important;inset:0!important;z-index:2147483000!important;
+  background:rgba(4,4,6,.985)!important;backdrop-filter:none!important;
+  opacity:1!important;visibility:visible!important;
+}
+#quickSearchModal>div{
+  background:#101014!important;opacity:1!important;filter:none!important;
+  backdrop-filter:none!important;border:1px solid rgba(244,35,75,.4)!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.92)!important;
+}
+#quickSearchModal>div>div:first-child,
+#quickSearchModal>div>div:last-child{
+  background:#151116!important;opacity:1!important;
+}
+#quickSearchModal #quickSearchInput{
+  background:#0b0a0d!important;color:#fff!important;opacity:1!important;
+  border:1px solid rgba(255,255,255,.12)!important;border-radius:9px!important;
+  padding:10px 12px!important;
+}
+#quickSearchModal #quickSearchResults{background:#101014!important;opacity:1!important}
+#quickSearchModal .quick-result{
+  background:#191419!important;opacity:1!important;
+  border:1px solid rgba(255,255,255,.09)!important;color:#f4edf0!important;
+}
+#quickSearchModal .quick-result:hover,
+#quickSearchModal .quick-result[aria-selected="true"]{
+  background:#32101b!important;border-color:rgba(244,35,75,.48)!important;
+}
+#quickSearchModal .quick-result>span:first-child{
+  background:#4a1020!important;color:#ff8da2!important;opacity:1!important;
+}
+#quickSearchModal kbd{background:#09090b!important;color:#ff9aaa!important;opacity:1!important}
+
 </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans selection:bg-red-500/30 selection:text-red-200 relative overflow-x-hidden">
@@ -3409,7 +3445,24 @@ button:disabled{
             ];
         }
         function openQuickSearch() {
-            const modal=document.getElementById('quickSearchModal');modal.classList.remove('hidden');modal.classList.add('flex');
+            const modal=document.getElementById('quickSearchModal');
+            if(modal.parentElement!==document.body)document.body.appendChild(modal);
+            const panel=modal.firstElementChild;
+            modal.style.setProperty('position','fixed','important');
+            modal.style.setProperty('inset','0','important');
+            modal.style.setProperty('z-index','2147483000','important');
+            modal.style.setProperty('background','#050507','important');
+            modal.style.setProperty('backdrop-filter','none','important');
+            modal.style.setProperty('opacity','1','important');
+            modal.style.setProperty('visibility','visible','important');
+            if(panel){
+                panel.style.setProperty('background','#101014','important');
+                panel.style.setProperty('opacity','1','important');
+                panel.style.setProperty('backdrop-filter','none','important');
+                panel.style.setProperty('border','1px solid rgba(244,35,75,.38)','important');
+                panel.style.setProperty('box-shadow','0 28px 90px rgba(0,0,0,.9)','important');
+            }
+            modal.classList.remove('hidden');modal.classList.add('flex');
             const input=document.getElementById('quickSearchInput');input.value='';renderQuickSearchResults();setTimeout(function(){input.focus();},0);
         }
         function closeQuickSearch(){const modal=document.getElementById('quickSearchModal');if(modal){modal.classList.add('hidden');modal.classList.remove('flex');}}
